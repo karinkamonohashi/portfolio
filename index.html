@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>【名前】 | Portfolio</title>
-  <meta name="claude:search" content="就活用のポートフォリオサイトの下書き。自己紹介、作品、使える技術、連絡先を1ページにまとめた白基調のシンプルなページで、作品は画面写真と技術タグつきのカードで並ぶ。">
-  <meta name="description" content="【名前】のポートフォリオ。Webアプリの企画・設計・開発の作品をまとめています。">
+  <meta name="claude:search" content="就活用のポートフォリオサイトの下書き。自己紹介、作品、使った技術、連絡先を1ページにまとめた白基調のシンプルなページで、作品ごとに背景・こだわり・苦労したことを開いて読める。">
+  <meta name="description" content="【名前】のポートフォリオ。Webアプリの企画・設計から公開までの作品をまとめています。">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,9 +27,7 @@
       <div class="wrap">
         <p class="hero-eyebrow">Portfolio</p>
         <h1 class="hero-title">【名前】</h1>
-        <p class="hero-lead">
-          使う人の「ちょっと困った」を、<br class="sp-only">Webアプリで解決しています。
-        </p>
+        <p class="hero-lead">使う人の「ちょっと困った」を、<br class="sp-only">Webアプリで解決しています。</p>
         <p class="hero-meta">【大学・学部・学年】 ／ 【志望職種】志望</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#works">作品を見る</a>
@@ -43,15 +41,28 @@
       <div class="wrap">
         <h2 class="section-title"><span>About</span>自己紹介</h2>
         <div class="about">
-          <p>
-            【自己紹介の文章。例：大学で〇〇を学びながら、身近な困りごとをWebアプリで解決する開発をしています。】
-          </p>
+          <p>【自己紹介。大学で学んでいること、Web制作を始めたきっかけ、どうやって学んできたか（独学・授業・サークルなど）とその理由を2〜3文で】</p>
           <p>
             作るときに大事にしているのは、<strong>「使う人の負担を減らすこと」</strong>と
             <strong>「なぜその作りにしたかを説明できること」</strong>です。
-            企画・設計から実装まで自分で進め、決めたことと理由はドキュメントに残しています。
           </p>
         </div>
+
+        <h3 class="sub-title">作るときの進め方</h3>
+        <ol class="flow">
+          <li>
+            <b>決める</b>
+            <p>誰の何を解決するか、何を作らないかを先に決め、理由といっしょに設計書に残します。</p>
+          </li>
+          <li>
+            <b>AIと作る</b>
+            <p>実装は Claude Code と進めます。仕様を伝え、出てきたものを確かめて、採用するかを自分で判断します。</p>
+          </li>
+          <li>
+            <b>使って直す</b>
+            <p>スマホの実機でさわり、気になったところをすぐに直します。</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -63,77 +74,180 @@
         <div class="works">
           <!-- わうわう教科書 -->
           <article class="work">
-            <div class="work-thumb thumb-art thumb-book">
-              <span class="thumb-title">わうわう教科書</span>
-              <span class="thumb-sub">学生同士の教科書マーケット</span>
+            <div class="work-main">
+              <div class="work-thumb thumb-art thumb-book">
+                <span class="thumb-title">わうわう教科書</span>
+                <span class="thumb-sub">学生同士の教科書マーケット</span>
+              </div>
+              <div class="work-body">
+                <p class="work-tag">個人開発 ／ 企画・設計・開発</p>
+                <h3 class="work-title">わうわう教科書</h3>
+                <p class="work-summary">
+                  同じ学部の学生同士で、教科書を譲り合ったり売り買いしたりできるWebアプリ（学生による非公式サービス）。
+                  授業名で、その授業の教科書を探せます。
+                </p>
+                <ul class="work-points">
+                  <li>お金はアプリで扱わず、受け渡しのときに支払う形に</li>
+                  <li>「欲しい」から受け渡し・お礼まで、取引の流れを設計</li>
+                  <li>チャットはリアルタイムで届き、受け渡し場所は地図のピンで決める</li>
+                </ul>
+                <ul class="stack">
+                  <li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Tailwind CSS</li><li>Vercel</li>
+                </ul>
+              </div>
             </div>
-            <div class="work-body">
-              <p class="work-tag">個人開発 ／ 企画・設計・開発</p>
-              <h3 class="work-title">わうわう教科書</h3>
-              <p class="work-summary">
-                同じ学部の学生同士で、教科書を譲り合ったり売り買いしたりできるWebアプリ（学生による非公式サービス）。
-                授業名・先生名で、その授業の指定教科書を探せます。
-              </p>
-              <ul class="work-points">
-                <li>お金はアプリ内で扱わず、学内での手渡しに。決済の手数料や返金トラブルを運営が抱えない設計にした</li>
-                <li>出品から「欲しい」、チャットでの日時決め、受け渡し、評価までの取引の流れを状態として設計</li>
-                <li>データベースは行単位のアクセス制御（RLS）で、本人のデータだけ読み書きできるようにした</li>
-                <li>スマホで使えるWebアプリから始め、無料枠だけで運営費0円になる構成を見積もった</li>
-              </ul>
-              <ul class="stack">
-                <li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Tailwind CSS</li><li>Vercel</li>
-              </ul>
-            </div>
+            <details class="work-more">
+              <summary>くわしく見る（背景・こだわり・苦労したこと）</summary>
+              <div class="more-grid">
+                <div>
+                  <h4>背景</h4>
+                  <p>
+                    教科書は授業ごとに決まっていて、学期が変わるたびに必要になります。フリマアプリでは送料がかかり、授業名からは探せません。
+                    同じ学部・同じキャンパスの学生同士なら、学内で手渡しでき、卒業する先輩から後輩へ譲ることもできます。
+                  </p>
+                  <p>【作ろうと思ったきっかけ】</p>
+                </div>
+                <div>
+                  <h4>こだわったこと</h4>
+                  <ul>
+                    <li><b>お金をアプリで扱わない。</b>決済の手数料や返金のトラブルを運営が抱えないためです。支払いは受け渡しのときにしてもらい、PayPayの送金リンクの使い方を案内しています。</li>
+                    <li><b>出品の入力を減らす。</b>最初は著者やISBNも入れる設計でしたが、学生が探すときの決め手は授業名なので、授業名を先頭にして著者とISBNの入力をなくしました。</li>
+                    <li><b>本人のデータだけ読み書きできる。</b>データベースは行ごとのアクセス制御（RLS）で守っています。</li>
+                    <li><b>運営費0円。</b>無料枠に収まるかを写真の枚数から見積もってから技術を選びました。</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>苦労したことと解決</h4>
+                  <ul>
+                    <li><b>大学のアカウントでログインできるか分からなかった。</b>大学の設定でGoogleログインが制限されていると使えないため、最初の段階で確かめる計画にしました。1人でも取引を試せるよう、テスト用アカウントでのログインも用意しました。</li>
+                    <li><b>支払い方の見直し。</b>一度「好きな金額を払う」方式を入れましたが、見直して「決まった値段か0円」の2つにしぼりました。【見直した理由】</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>数字で見る</h4>
+                  <ul class="nums">
+                    <li><b>約3週間</b><span>設計書から今の形まで</span></li>
+                    <li><b>49回</b><span>コミット</span></li>
+                    <li><b>2言語</b><span>日本語・英語</span></li>
+                  </ul>
+                </div>
+              </div>
+            </details>
           </article>
 
           <!-- 冒険日誌 Todooo -->
           <article class="work">
-            <div class="work-thumb">
-              <img src="images/todooo.webp" alt="冒険日誌 Todooo のホームの草原。巻物が落ちている" loading="lazy">
+            <div class="work-main">
+              <div class="work-thumb">
+                <img src="images/todooo.webp" alt="冒険日誌 Todooo の草原の景色。巻物が落ちている" loading="lazy">
+              </div>
+              <div class="work-body">
+                <p class="work-tag">個人開発 ／ 企画・デザイン・開発</p>
+                <h3 class="work-title">冒険日誌 Todooo</h3>
+                <p class="work-summary">
+                  毎日を冒険ゲームのように感じられる、心に負担をかけないTodoアプリ。
+                  やることを「クエスト」として掲示板に貼り、島で暮らす相棒といっしょに1日を過ごします。
+                </p>
+                <ul class="work-points">
+                  <li>「数字は減らない」「連続記録は作らない」など、追い立てないための8つのルール</li>
+                  <li>相棒が、週と月のふりかえりの手紙をAIで書いてくれる</li>
+                  <li>音はすべて Web Audio API でその場で合成</li>
+                </ul>
+                <ul class="stack">
+                  <li>HTML / CSS / JavaScript</li><li>Web Audio API</li><li>Cloudflare Workers</li><li>Workers AI</li><li>PWA</li>
+                </ul>
+              </div>
             </div>
-            <div class="work-body">
-              <p class="work-tag">個人開発 ／ 企画・デザイン・開発</p>
-              <h3 class="work-title">冒険日誌 Todooo</h3>
-              <p class="work-summary">
-                人生を冒険ゲームのように感じられる、心に負担をかけないTodoアプリ。
-                やることを「クエストの巻物」に書き、クリアすると経験値や紋章がたまります。
-              </p>
-              <ul class="work-points">
-                <li>ノルマで追い立てない設計。押すだけでクリアできる休息クエストや、期限のない「覚え書き」を用意</li>
-                <li>空の色が朝・昼・夕・夜で変わり、ショップで買った家具や飾りが少しずつ置かれていく</li>
-                <li>BGM・環境音・効果音はすべて Web Audio API でその場で合成</li>
-                <li>週と月のふりかえりの文を Gemini API で作成。Cloudflare Workers とパスキーのログインで記録を同期</li>
-              </ul>
-              <ul class="stack">
-                <li>HTML / CSS / JavaScript</li><li>Web Audio API</li><li>Gemini API</li><li>Cloudflare Workers</li>
-              </ul>
-            </div>
+            <details class="work-more">
+              <summary>くわしく見る（背景・こだわり・苦労したこと）</summary>
+              <div class="more-grid">
+                <div>
+                  <h4>背景</h4>
+                  <p>
+                    普通のTodoアプリは、できなかったことが目に入って、追われる気持ちになりがちです。
+                    疲れている日や何もできない日がある人でも、開きたくなるTodoアプリを目指しました。
+                  </p>
+                  <p>【作ろうと思ったきっかけ】</p>
+                </div>
+                <div>
+                  <h4>こだわったこと</h4>
+                  <ul>
+                    <li><b>やらないことのルールを先に決めた。</b>「数字は減らない」「足りない分は見せない」「連続記録は作らない」「ガチャは作らない」など8つのルールを設計書に書き、機能を足すたびに照らし合わせています。</li>
+                    <li><b>休むことも冒険の1日。</b>押すだけでクリアできる休息クエストや、おやすみの日の表示を用意しました。</li>
+                    <li><b>動きは控えめに。</b>1画面で動くものは1〜2個までにして、見ていて落ち着く画面にしています。</li>
+                    <li><b>AIの手紙は無料枠で、キーなしで。</b>Cloudflare Workers AI を使い、相棒の口調で手紙を書きます。モデルが使えないときは次のモデルを試します。</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>苦労したことと解決</h4>
+                  <ul>
+                    <li><b>iPhoneのホーム画面から開いたときの表示。</b>上下に黒い帯が出たり、起動画面がちらついたりしたため、何度も直しました。スマホでどの版が動いているか確かめられるよう、設定に版の番号を出しました。</li>
+                    <li><b>相棒のことば。</b>クエストをクリアしたあとの相棒のセリフが冷たく感じたので、そばにいるような温かさに書き直しました。</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>数字で見る</h4>
+                  <ul class="nums">
+                    <li><b>約6週間</b><span>開発期間</span></li>
+                    <li><b>251回</b><span>コミット</span></li>
+                    <li><b>8つ</b><span>テーマを守るルール</span></li>
+                  </ul>
+                </div>
+              </div>
+            </details>
           </article>
 
           <!-- 軽音楽サークルのWebサイト -->
           <article class="work">
-            <div class="work-thumb thumb-art thumb-live">
-              <span class="thumb-title">LIVE EVENTS</span>
-              <span class="thumb-sub">軽音楽サークルのWebサイト</span>
-            </div>
-            <div class="work-body">
-              <p class="work-tag">サークルのサイト ／ デザイン・制作</p>
-              <h3 class="work-title">iTL軽音楽サークルのWebサイト</h3>
-              <p class="work-summary">
-                所属する軽音楽サークルの紹介サイト。新歓ライブから追いコンライブまで、1年の活動を縦スクロールで紹介します。
-              </p>
-              <ul class="work-points">
-                <li>ロゴが出るローディング画面と、ライブ写真のスライドショー</li>
-                <li>スクロールに合わせてタイムラインのカードが順に現れる演出（Intersection Observer）</li>
-                <li>Instagram・X・YouTube への入り口をまとめたフッター</li>
-              </ul>
-              <ul class="stack">
-                <li>HTML</li><li>CSS</li><li>JavaScript</li>
-              </ul>
-              <div class="work-links">
-                <a href="https://github.com/karinkamonohashi/-website" target="_blank" rel="noopener">GitHub</a>
+            <div class="work-main">
+              <div class="work-thumb thumb-art thumb-live">
+                <span class="thumb-title">LIVE EVENTS</span>
+                <span class="thumb-sub">軽音楽サークルのWebサイト</span>
+              </div>
+              <div class="work-body">
+                <p class="work-tag">サークルのサイト ／ デザイン・コーディング</p>
+                <h3 class="work-title">iTL軽音楽サークルのWebサイト</h3>
+                <p class="work-summary">
+                  所属する軽音楽サークルの紹介サイト。新歓ライブから追いコンライブまで、1年の活動を縦スクロールで紹介します。
+                </p>
+                <ul class="work-points">
+                  <li>ロゴが出るローディング画面と、ライブ写真のスライドショー</li>
+                  <li>スクロールに合わせて、タイムラインのカードが左右から順に現れる</li>
+                  <li>Instagram・X・YouTube への入り口をフッターにまとめた</li>
+                </ul>
+                <ul class="stack">
+                  <li>HTML</li><li>CSS</li><li>JavaScript</li>
+                </ul>
+                <div class="work-links">
+                  <a href="https://github.com/karinkamonohashi/-website" target="_blank" rel="noopener">ソースコード（GitHub）</a>
+                </div>
               </div>
             </div>
+            <details class="work-more">
+              <summary>くわしく見る（背景・こだわり）</summary>
+              <div class="more-grid">
+                <div>
+                  <h4>背景</h4>
+                  <p>新入生にサークルの雰囲気と1年の流れが伝わるサイトとして作りました。</p>
+                  <p>【作ることになったきっかけ・担当した範囲】</p>
+                </div>
+                <div>
+                  <h4>こだわったこと</h4>
+                  <ul>
+                    <li><b>見えた瞬間に動く。</b>Intersection Observer で、要素が2割見えたところでアニメーションを始めています。大きな文字、赤い線、説明文の順に、少しずつ遅らせて出しています。</li>
+                    <li><b>ライブらしい色と文字。</b>赤と黒の線と、大きな透かし文字「LIVE EVENTS」で、ステージの雰囲気を出しました。</li>
+                    <li><b>軽い画像。</b>写真は WebP にして、読み込みを軽くしています。</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>数字で見る</h4>
+                  <ul class="nums">
+                    <li><b>5つ</b><span>紹介したライブ</span></li>
+                    <li><b>2026年5月</b><span>制作</span></li>
+                  </ul>
+                </div>
+              </div>
+            </details>
           </article>
         </div>
       </div>
@@ -142,24 +256,25 @@
     <!-- ===== Skills ===== -->
     <section id="skills" class="section">
       <div class="wrap">
-        <h2 class="section-title"><span>Skills</span>使える技術</h2>
-        <div class="skills">
-          <div class="skill-group">
-            <h3>フロントエンド</h3>
-            <p>HTML / CSS / JavaScript、TypeScript、React、Next.js、Tailwind CSS</p>
-          </div>
-          <div class="skill-group">
-            <h3>バックエンド・インフラ</h3>
-            <p>Supabase（PostgreSQL・RLS）、Cloudflare Workers、Vercel</p>
-          </div>
-          <div class="skill-group">
-            <h3>Web API・AI</h3>
-            <p>Web Audio API、Gemini API</p>
-          </div>
-          <div class="skill-group">
-            <h3>そのほか</h3>
-            <p>Git / GitHub、設計ドキュメントの作成</p>
-          </div>
+        <h2 class="section-title"><span>Skills</span>作品で使った技術</h2>
+        <div class="scroll">
+          <table class="skill-table">
+            <thead>
+              <tr><th>技術</th><th>わうわう教科書</th><th>冒険日誌 Todooo</th><th>軽音サークルのサイト</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>HTML / CSS / JavaScript</th><td>●</td><td>●</td><td>●</td></tr>
+              <tr><th>TypeScript</th><td>●</td><td></td><td></td></tr>
+              <tr><th>Next.js / React</th><td>●</td><td></td><td></td></tr>
+              <tr><th>Tailwind CSS</th><td>●</td><td></td><td></td></tr>
+              <tr><th>Supabase（データベース・ログイン・リアルタイム）</th><td>●</td><td></td><td></td></tr>
+              <tr><th>Cloudflare Workers / Workers AI</th><td></td><td>●</td><td></td></tr>
+              <tr><th>Web Audio API</th><td></td><td>●</td><td></td></tr>
+              <tr><th>PWA（ホーム画面に追加できるWebアプリ）</th><td></td><td>●</td><td></td></tr>
+              <tr><th>Git / GitHub</th><td>●</td><td>●</td><td>●</td></tr>
+              <tr><th>Claude Code（AIとの開発）</th><td>●</td><td>●</td><td></td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -169,8 +284,8 @@
       <div class="wrap contact">
         <h2 class="section-title"><span>Contact</span>連絡先</h2>
         <p>お気軽にご連絡ください。</p>
+        <p class="contact-mail">【メールアドレス】</p>
         <div class="contact-links">
-          <a class="btn btn-primary" href="mailto:【メールアドレス】">メールを送る</a>
           <a class="btn" href="https://github.com/karinkamonohashi" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
