@@ -161,3 +161,11 @@ a { color: var(--accent); }
   .work-body { padding: 24px; }
   .mini-works, .skills { grid-template-columns: 1fr; }
 }
+
+/* 軽音サークルのサイトのサムネイル（元サイトの赤と黒） */
+.thumb-live { background: #141414; position: relative; overflow: hidden; }
+.thumb-live::before {
+  content: ""; position: absolute; inset: 0 auto 0 18%;
+  width: 6px; background: #d7263d; box-shadow: 14px 0 0 #fff;
+}
+.thumb-live .thumb-title { font-size: clamp(32px, 4.6vw, 48px); letter-spacing: .08em; line-height: 1.1; }

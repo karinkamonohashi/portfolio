@@ -44,13 +44,12 @@
         <h2 class="section-title"><span>About</span>自己紹介</h2>
         <div class="about">
           <p>
-            【自己紹介の文章。例：大学で〇〇を学びながら、身近な課題をWebアプリで解決する開発をしています。
-            企画・設計から実装まで1人で進めることが多く、チーム開発ではハッカソンにも参加しました。】
+            【自己紹介の文章。例：大学で〇〇を学びながら、身近な困りごとをWebアプリで解決する開発をしています。】
           </p>
           <p>
             作るときに大事にしているのは、<strong>「使う人の負担を減らすこと」</strong>と
             <strong>「なぜその作りにしたかを説明できること」</strong>です。
-            設計の判断や理由はドキュメントに残し、あとから読んでも分かるようにしています。
+            企画・設計から実装まで自分で進め、決めたことと理由はドキュメントに残しています。
           </p>
         </div>
       </div>
@@ -62,33 +61,6 @@
         <h2 class="section-title"><span>Works</span>作品</h2>
 
         <div class="works">
-          <!-- IntenTrip -->
-          <article class="work">
-            <div class="work-thumb">
-              <img src="images/intentrip.webp" alt="IntenTripのプラン画面。左にスケジュール、右に地図" loading="lazy">
-            </div>
-            <div class="work-body">
-              <p class="work-tag">ハッカソン ／ チーム開発（4人）</p>
-              <h3 class="work-title">IntenTrip</h3>
-              <p class="work-summary">
-                行く時間と場所をずらして、混雑を避ける旅行プランを作るWebアプリ。
-                DevFest GDGoC Japan Hackathon 2026（テーマ「Own the Why, Build with Intent」）で開発しました。
-              </p>
-              <ul class="work-points">
-                <li>AI（Gemini）が候補と混雑を提示し、行き先と「選んだ理由」はユーザーが決める設計</li>
-                <li>訪問時刻と順序はAIに作らせず、ブラウザ上で計算して実行できないプランを防ぐ</li>
-                <li>公共交通のオープンデータから実際の便と所要時間を表示</li>
-              </ul>
-              <p class="work-role"><b>担当：</b>【担当した部分】</p>
-              <ul class="stack">
-                <li>React</li><li>TypeScript</li><li>Python</li><li>Gemini</li><li>Cloud Run</li><li>Firebase</li>
-              </ul>
-              <div class="work-links">
-                <a href="https://github.com/Devfest-Hackathon-2026/df-2026-t080" target="_blank" rel="noopener">GitHub</a>
-              </div>
-            </div>
-          </article>
-
           <!-- わうわう教科書 -->
           <article class="work">
             <div class="work-thumb thumb-art thumb-book">
@@ -99,13 +71,14 @@
               <p class="work-tag">個人開発 ／ 企画・設計・開発</p>
               <h3 class="work-title">わうわう教科書</h3>
               <p class="work-summary">
-                同じ学部の学生同士で、教科書を譲り合ったり売り買いしたりできるWebアプリ（非公式）。
+                同じ学部の学生同士で、教科書を譲り合ったり売り買いしたりできるWebアプリ（学生による非公式サービス）。
                 授業名・先生名で、その授業の指定教科書を探せます。
               </p>
               <ul class="work-points">
-                <li>お金はアプリ内で扱わず、学内での手渡しに。決済の手数料や返金トラブルを運営が抱えない設計</li>
-                <li>スマホで使えるWebアプリ（PWA）から始め、運営費0円で回る構成を見積もり</li>
-                <li>設計図・技術の解説・環境構築の手順をドキュメントにまとめながら開発</li>
+                <li>お金はアプリ内で扱わず、学内での手渡しに。決済の手数料や返金トラブルを運営が抱えない設計にした</li>
+                <li>出品から「欲しい」、チャットでの日時決め、受け渡し、評価までの取引の流れを状態として設計</li>
+                <li>データベースは行単位のアクセス制御（RLS）で、本人のデータだけ読み書きできるようにした</li>
+                <li>スマホで使えるWebアプリから始め、無料枠だけで運営費0円になる構成を見積もった</li>
               </ul>
               <ul class="stack">
                 <li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Tailwind CSS</li><li>Vercel</li>
@@ -123,62 +96,44 @@
               <h3 class="work-title">冒険日誌 Todooo</h3>
               <p class="work-summary">
                 人生を冒険ゲームのように感じられる、心に負担をかけないTodoアプリ。
-                やることは「クエストの巻物」に書き、クリアすると経験値や紋章がたまります。
+                やることを「クエストの巻物」に書き、クリアすると経験値や紋章がたまります。
               </p>
               <ul class="work-points">
-                <li>ノルマで追い立てない設計。休息クエストや、期限のない「覚え書き」を用意</li>
+                <li>ノルマで追い立てない設計。押すだけでクリアできる休息クエストや、期限のない「覚え書き」を用意</li>
+                <li>空の色が朝・昼・夕・夜で変わり、ショップで買った家具や飾りが少しずつ置かれていく</li>
                 <li>BGM・環境音・効果音はすべて Web Audio API でその場で合成</li>
-                <li>Cloudflare Workers とパスキーのログインで、端末をまたいで記録を同期</li>
+                <li>週と月のふりかえりの文を Gemini API で作成。Cloudflare Workers とパスキーのログインで記録を同期</li>
               </ul>
               <ul class="stack">
-                <li>HTML / CSS / JavaScript</li><li>Web Audio API</li><li>Cloudflare Workers</li><li>PWA</li>
+                <li>HTML / CSS / JavaScript</li><li>Web Audio API</li><li>Gemini API</li><li>Cloudflare Workers</li>
               </ul>
             </div>
           </article>
 
-          <!-- ろんぶんぶん -->
+          <!-- 軽音楽サークルのWebサイト -->
           <article class="work">
-            <div class="work-thumb thumb-art thumb-paper">
-              <span class="thumb-title">ろんぶんぶん</span>
-              <span class="thumb-sub">先行研究まとめアプリ</span>
+            <div class="work-thumb thumb-art thumb-live">
+              <span class="thumb-title">LIVE EVENTS</span>
+              <span class="thumb-sub">軽音楽サークルのWebサイト</span>
             </div>
             <div class="work-body">
-              <p class="work-tag">個人開発 ／ 企画・開発</p>
-              <h3 class="work-title">ろんぶんぶん</h3>
+              <p class="work-tag">サークルのサイト ／ デザイン・制作</p>
+              <h3 class="work-title">iTL軽音楽サークルのWebサイト</h3>
               <p class="work-summary">
-                初めて先行研究をまとめる人のためのWebアプリ。
-                ホームの「次にやること」と7つのステップで、順番に案内します。
+                所属する軽音楽サークルの紹介サイト。新歓ライブから追いコンライブまで、1年の活動を縦スクロールで紹介します。
               </p>
               <ul class="work-points">
-                <li>スクリーニングの結果から、論文の選定フロー（PRISMA 2020風）を自動で集計</li>
-                <li>文献ごとの要約・比較マトリクス・テーマ統合・研究ギャップの整理まで1つの流れに</li>
-                <li>Claude への質問と、回答に含まれる反映案の取り込み・取り消し</li>
+                <li>ロゴが出るローディング画面と、ライブ写真のスライドショー</li>
+                <li>スクロールに合わせてタイムラインのカードが順に現れる演出（Intersection Observer）</li>
+                <li>Instagram・X・YouTube への入り口をまとめたフッター</li>
               </ul>
               <ul class="stack">
-                <li>HTML / CSS / JavaScript</li><li>Claude</li><li>BibTeX / RIS</li>
+                <li>HTML</li><li>CSS</li><li>JavaScript</li>
               </ul>
+              <div class="work-links">
+                <a href="https://github.com/karinkamonohashi/-website" target="_blank" rel="noopener">GitHub</a>
+              </div>
             </div>
-          </article>
-        </div>
-
-        <!-- その他の作品（載せるかどうかは選択） -->
-        <h3 class="sub-title">その他の作品</h3>
-        <div class="mini-works">
-          <article class="mini-work">
-            <h4>知識ノート</h4>
-            <p>AIに聞いたことを「問い／答え」のカードにして、忘れかけた頃に復習できる間隔反復アプリ。</p>
-            <ul class="stack"><li>JavaScript</li><li>Claude</li></ul>
-          </article>
-          <article class="mini-work">
-            <h4>UI MATOME</h4>
-            <p>UI素材やスプライトをZIPのまま取り込んで見返せるビューア。スプライトシートのコマ割りを自動で検出します。</p>
-            <ul class="stack"><li>JavaScript</li><li>IndexedDB</li></ul>
-          </article>
-          <article class="mini-work">
-            <h4>軽音楽サークルのWebサイト</h4>
-            <p>サークルの1年の活動を、スクロールに合わせて動くタイムラインで紹介する縦スクロールのサイト。</p>
-            <ul class="stack"><li>HTML / CSS</li><li>JavaScript</li></ul>
-            <a class="mini-link" href="https://github.com/karinkamonohashi/-website" target="_blank" rel="noopener">GitHub</a>
           </article>
         </div>
       </div>
@@ -195,15 +150,15 @@
           </div>
           <div class="skill-group">
             <h3>バックエンド・インフラ</h3>
-            <p>Supabase、Firebase、Cloudflare Workers、Google Cloud Run、Vercel</p>
+            <p>Supabase（PostgreSQL・RLS）、Cloudflare Workers、Vercel</p>
           </div>
           <div class="skill-group">
-            <h3>AIの活用</h3>
-            <p>Gemini（Vertex AI）、Claude をアプリに組み込む設計。開発でも Claude Code を活用</p>
+            <h3>Web API・AI</h3>
+            <p>Web Audio API、Gemini API</p>
           </div>
           <div class="skill-group">
             <h3>そのほか</h3>
-            <p>Git / GitHub、設計ドキュメントの作成、ハッカソンでのチーム開発</p>
+            <p>Git / GitHub、設計ドキュメントの作成</p>
           </div>
         </div>
       </div>
@@ -224,9 +179,6 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p class="credit">
-        IntenTrip の画面写真内の写真：清水寺 Martin Falbisoner（CC BY-SA 4.0）。地図データ ©Google。
-      </p>
       <p>© 2026 【名前】</p>
     </div>
   </footer>
