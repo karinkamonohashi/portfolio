@@ -1,0 +1,163 @@
+/* ===== 基本 ===== */
+:root {
+  --ink: #1d2433;
+  --ink-soft: #566074;
+  --line: #e3e7ee;
+  --bg: #ffffff;
+  --bg-alt: #f5f7fb;
+  --accent: #2f6fed;
+  --accent-soft: #e8f0ff;
+  --radius: 16px;
+  --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.8;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--accent); }
+
+.wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+.sp-only { display: none; }
+
+/* ===== ヘッダー ===== */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(255, 255, 255, .88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.logo { font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: .04em; }
+.nav { display: flex; gap: 24px; }
+.nav a { color: var(--ink-soft); text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: .06em; }
+.nav a:hover { color: var(--accent); }
+
+/* ===== ヒーロー ===== */
+.hero {
+  padding: 120px 0 110px;
+  background:
+    radial-gradient(800px 400px at 85% 10%, var(--accent-soft), transparent 70%),
+    radial-gradient(600px 300px at 0% 100%, #fff3e6, transparent 70%);
+}
+.hero-eyebrow { margin: 0; color: var(--accent); font-weight: 700; letter-spacing: .2em; font-size: 13px; text-transform: uppercase; }
+.hero-title { margin: 8px 0 16px; font-size: clamp(40px, 7vw, 68px); line-height: 1.2; letter-spacing: .02em; }
+.hero-lead { margin: 0; font-size: clamp(18px, 2.4vw, 22px); font-weight: 600; }
+.hero-meta { margin: 12px 0 0; color: var(--ink-soft); }
+.hero-actions { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ===== ボタン ===== */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  transition: transform .15s, box-shadow .15s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(29, 36, 51, .08); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ===== セクション ===== */
+.section { padding: 96px 0; }
+.section-alt { background: var(--bg-alt); }
+.section-title { margin: 0 0 40px; font-size: 26px; display: flex; flex-direction: column; gap: 2px; }
+.section-title span { color: var(--accent); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; }
+.sub-title { margin: 64px 0 20px; font-size: 18px; }
+
+/* ===== About ===== */
+.about { max-width: 760px; }
+.about p { margin: 0 0 16px; }
+
+/* ===== Works ===== */
+.works { display: grid; gap: 32px; }
+.work {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.work:nth-child(even) .work-thumb { order: 2; }
+.work-thumb { background: #eef1f6; min-height: 280px; }
+.work-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.work-body { padding: 32px 36px; }
+.work-tag { margin: 0; font-size: 13px; color: var(--accent); font-weight: 700; }
+.work-title { margin: 4px 0 12px; font-size: 24px; }
+.work-summary { margin: 0 0 16px; }
+.work-points { margin: 0 0 16px; padding-left: 1.2em; color: var(--ink-soft); font-size: 15px; }
+.work-points li { margin-bottom: 4px; }
+.work-role { margin: 0 0 16px; font-size: 15px; }
+.work-links { margin-top: 16px; display: flex; gap: 16px; }
+.work-links a { font-weight: 700; font-size: 14px; }
+
+/* 画像がない作品のサムネイル */
+.thumb-art {
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 6px; padding: 24px; text-align: center; color: #fff;
+}
+.thumb-title { font-size: clamp(26px, 3.4vw, 34px); font-weight: 800; letter-spacing: .06em; }
+.thumb-sub { font-size: 14px; font-weight: 600; opacity: .9; }
+.thumb-book { background: linear-gradient(135deg, #f7a35c, #e0584e); }
+.thumb-paper { background: linear-gradient(135deg, #5b8def, #6a4fd1); }
+
+/* 技術タグ */
+.stack { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.stack li {
+  font-size: 12px; font-weight: 700;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+}
+
+/* その他の作品 */
+.mini-works { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.mini-work { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.mini-work h4 { margin: 0 0 8px; font-size: 17px; }
+.mini-work p { margin: 0 0 14px; font-size: 14px; color: var(--ink-soft); }
+.mini-link { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 700; }
+
+/* ===== Skills ===== */
+.skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.skill-group { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 28px; }
+.skill-group h3 { margin: 0 0 6px; font-size: 16px; }
+.skill-group p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+
+/* ===== Contact ===== */
+.contact { text-align: center; }
+.contact .section-title { align-items: center; }
+.contact-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+
+/* ===== フッター ===== */
+.site-footer { padding: 32px 0; font-size: 13px; color: var(--ink-soft); text-align: center; }
+.site-footer p { margin: 4px 0; }
+.credit { font-size: 11px; }
+
+/* ===== スマホ ===== */
+@media (max-width: 760px) {
+  .sp-only { display: inline; }
+  .nav { gap: 14px; }
+  .nav a { font-size: 12px; }
+  .hero { padding: 80px 0 72px; }
+  .section { padding: 72px 0; }
+  .work { grid-template-columns: 1fr; }
+  .work:nth-child(even) .work-thumb { order: 0; }
+  .work-thumb { min-height: 200px; aspect-ratio: 16 / 10; }
+  .work-body { padding: 24px; }
+  .mini-works, .skills { grid-template-columns: 1fr; }
+}
