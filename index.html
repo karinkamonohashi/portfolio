@@ -2,300 +2,427 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>【名前】 | Portfolio</title>
-  <meta name="claude:search" content="就活用のポートフォリオサイトの下書き。自己紹介、作品、使った技術、連絡先を1ページにまとめた白基調のシンプルなページで、作品ごとに背景・こだわり・苦労したことを開いて読める。">
-  <meta name="description" content="【名前】のポートフォリオ。Webアプリの企画・設計から公開までの作品をまとめています。">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>【名前】｜ポートフォリオ</title>
+  <meta name="description" content="中央大学 国際情報学部の学生、【名前】のポートフォリオです。学内の教科書フリマ、追い立てないTodoアプリなど3つの作品を、課題と判断の理由とあわせて紹介します。">
+  <meta property="og:title" content="【名前】｜ポートフォリオ">
+  <meta property="og:description" content="中央大学 国際情報学部の学生、【名前】のポートフォリオです。学内の教科書フリマ、追い立てないTodoアプリなど3つの作品を、課題と判断の理由とあわせて紹介します。">
+  <!-- 公開先のURLが決まったら canonical と og:image を足す（README を参照） -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- 保存したテーマを描画前に反映する。style.css より前に置く。JSなしならOSの設定に従う -->
+  <script>
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!--
+    【】で囲んだ所は、あとで書き換える場所です（一覧は README）。
+    data-gh が付いた所は scripts/update-github.mjs が書き換えるので、手で直さないでください。
+  -->
+  <a class="skip-link" href="#main">本文へ移動</a>
+
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="logo" href="#top">【名前】</a>
-      <nav class="nav">
-        <a href="#about">About</a>
-        <a href="#works">Works</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
+      <a class="site-name" href="#top">【名前】</a>
+      <nav class="site-nav" aria-label="ページ内メニュー">
+        <ul>
+          <li><a href="#works">作品</a></li>
+          <li><a href="#tech">技術</a></li>
+          <li><a href="#about">自己紹介</a></li>
+          <li><a href="#contact">連絡先</a></li>
+        </ul>
       </nav>
+      <!-- hidden は末尾のJSが外す。状態は aria-checked が持つ -->
+      <button class="theme-toggle" type="button" role="switch" aria-checked="false" hidden>
+        ダーク表示
+        <span class="theme-toggle-track" aria-hidden="true"></span>
+      </button>
     </div>
   </header>
 
-  <main id="top">
-    <!-- ===== Hero ===== -->
-    <section class="hero">
-      <div class="wrap">
-        <p class="hero-eyebrow">Portfolio</p>
-        <h1 class="hero-title">【名前】</h1>
-        <p class="hero-lead">使う人の「ちょっと困った」を、<br class="sp-only">Webアプリで解決しています。</p>
-        <p class="hero-meta">【大学・学部・学年】 ／ 【志望職種】志望</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#works">作品を見る</a>
-          <a class="btn" href="https://github.com/karinkamonohashi" target="_blank" rel="noopener">GitHub</a>
+  <!-- tabindex="-1" はスキップリンクの移動先にするため -->
+  <main id="main" tabindex="-1">
+
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <h1 class="hero-name">【名前】</h1>
+        <dl class="hero-facts">
+          <!-- 記入例: Webエンジニア -->
+          <div><dt>志望</dt><dd>【志望職種】</dd></div>
+          <!-- 記入例: 3年（2028年3月卒業予定） -->
+          <div><dt>所属</dt><dd>中央大学 国際情報学部（iTL）<span class="keep">【学年】</span></dd></div>
+          <div><dt>実績</dt><dd><ul class="plain-list"><li>DevFest GDGoC Japan Hackathon 2026 決勝進出（チーム）</li><li>リクナビのインターンシップ 最優秀賞（チーム）</li></ul></dd></div>
+        </dl>
+        <p class="hero-lead">何を作らないかまで決めて、使う人の負担が少ないWebアプリを作ります。学内の教科書フリマと、<span class="keep">追い立てない</span>Todoアプリを個人で開発しています。</p>
+        <div class="btn-row hero-links">
+          <a class="btn btn--primary" href="#works">作品を見る</a>
+          <a class="btn" href="https://github.com/karinkamonohashi">GitHub</a>
         </div>
       </div>
     </section>
 
-    <!-- ===== About ===== -->
-    <section id="about" class="section">
+    <section class="works" id="works" aria-labelledby="works-title">
       <div class="wrap">
-        <h2 class="section-title"><span>About</span>自己紹介</h2>
-        <div class="about">
-          <p>【自己紹介。大学で学んでいること、Web制作を始めたきっかけ、どうやって学んできたか（独学・授業・サークルなど）とその理由を2〜3文で】</p>
-          <p>
-            作るときに大事にしているのは、<strong>「使う人の負担を減らすこと」</strong>と
-            <strong>「なぜその作りにしたかを説明できること」</strong>です。
-          </p>
-        </div>
+        <h2 class="section-title" id="works-title">作品</h2>
+        <article class="work work--lead" aria-labelledby="furima">
+          <header class="work-head">
+            <h3 class="work-title" id="furima">iTLフリマ</h3>
+            <p class="work-summary">同じ学部の学生どうしで教科書を譲り合える、授業名から探せるフリマアプリです。</p>
+          </header>
 
-        <h3 class="sub-title">作るときの進め方</h3>
-        <ol class="flow">
-          <li>
-            <b>決める</b>
-            <p>誰の何を解決するか、何を作らないかを先に決め、理由といっしょに設計書に残します。</p>
-          </li>
-          <li>
-            <b>AIと作る</b>
-            <p>実装は Claude Code と進めます。仕様を伝え、出てきたものを確かめて、採用するかを自分で判断します。</p>
-          </li>
-          <li>
-            <b>使って直す</b>
-            <p>スマホの実機でさわり、気になったところをすぐに直します。</p>
-          </li>
-        </ol>
+          <figure class="shots shots--trio">
+            <div class="shots-stage">
+              <img class="shot shot--phone" src="images/itl-furima-home.webp" width="780" height="1688" alt="iTLフリマのホーム画面。授業名・教科書名・先生名で探せる検索欄と分野のタブの下に、教科書の出品が3列で並ぶ">
+              <img class="shot shot--phone" src="images/itl-furima-listing.webp" width="780" height="1688" alt="iTLフリマの出品ページ。「情報システム論」の教科書の表紙、1,200円の値段、「欲しい！」ボタンが並ぶ" loading="lazy">
+              <img class="shot shot--phone" src="images/itl-furima-trade.webp" width="780" height="1688" alt="iTLフリマのやりとりのページ。「受け取って支払いました」のボタンの下で、受け渡しの場所をチャットで相談している" loading="lazy">
+            </div>
+            <figcaption>授業名で探す、「欲しい！」を送る、チャットで受け渡しを決める、の順です。画面の出品と人は見本のデータです。</figcaption>
+          </figure>
+
+          <div class="btn-row work-links">
+            <a class="btn btn--primary" href="https://wauwaukyoukasho.vercel.app/">iTLフリマのデモを開く</a>
+            <p class="note">中の画面を見るには、大学のGoogleアカウントでのログインが必要です。</p>
+          </div>
+
+          <div class="work-side">
+            <dl class="facts">
+              <div><dt>期間</dt><dd><span data-gh="furima.period">2026年11月28日〜12月28日</span></dd></div>
+              <div><dt>担当</dt><dd>企画・仕様・判断・動作確認（実装は Claude Code と一緒に）</dd></div>
+              <div><dt>技術</dt><dd><ul class="tech-list"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Tailwind CSS</li><li>Vercel</li></ul></dd></div>
+              <div><dt>公開</dt><dd>学生による非公式サービスの試作版。コードは非公開。旧称は「わうわう教科書」</dd></div>
+            </dl>
+            <section class="record" aria-labelledby="furima-record">
+              <h4 class="record-title" id="furima-record">GitHubの記録</h4>
+              <p class="record-commits"><strong><span data-gh="furima.commits">97</span></strong>コミット</p>
+              <ul class="langs" aria-label="iTLフリマの言語の割合" data-gh="furima.languages">
+                <li><span>TypeScript</span><span class="lang-value">79.0%</span><span class="lang-bar" style="--value: 79" aria-hidden="true"></span></li>
+                <li><span>PLpgSQL</span><span class="lang-value">19.7%</span><span class="lang-bar" style="--value: 19.7" aria-hidden="true"></span></li>
+                <li><span>CSS</span><span class="lang-value">1.1%</span><span class="lang-bar" style="--value: 1.1" aria-hidden="true"></span></li>
+                <li><span>その他</span><span class="lang-value">0.2%</span><span class="lang-bar" style="--value: 0.2" aria-hidden="true"></span></li>
+              </ul>
+              <p class="note">PLpgSQLは、データベースの中で動く関数を書く言語です。</p>
+            </section>
+          </div>
+
+          <div class="story">
+            <section class="story-item">
+              <h4>課題</h4>
+              <div>
+                <p>教科書は授業ごとに決まっていますが、一般のフリマアプリでは授業名から探せず、送料もかかります。同じ学部の学生どうしなら、学内で手渡しできます。</p>
+                <!-- 記入例: 学期の初めに教科書代が重なって困ったことが、作り始めたきっかけです。（自分の体験を1〜2文で。書かないなら段落ごと消す） -->
+                <p>【きっかけ】</p>
+              </div>
+            </section>
+            <section class="story-item">
+              <h4>判断と理由</h4>
+              <div>
+                <p>学生は授業で本を探すので、授業名の検索を中心にし、著者とISBN（本の識別番号）の入力をなくしました。手数料や返金のトラブルを運営が抱えないよう、代金の決済も扱いません。</p>
+              </div>
+            </section>
+            <section class="story-item">
+              <h4>難しかったこと</h4>
+              <div>
+                <p>取引中の出品を消すと相手のチャットまで消え、承認後に値段を変えることもできました。画面のボタンを隠しても、データベースへ直接送られた操作は止まりません。そこで、データベース側で禁止しました。</p>
+              </div>
+            </section>
+            <section class="story-item">
+              <h4>結果</h4>
+              <div>
+                <p>全11表で、読み書きできる人を行ごとに制限しています。更新は本人だけ、取引とチャットは当事者だけです。表示は日本語と英語に対応しています。</p>
+              </div>
+            </section>
+            <details class="more">
+              <summary>iTLフリマの判断と仕組みをくわしく読む</summary>
+              <div class="more-body">
+                <h5>著者とISBNを外すまで</h5>
+                <p>はじめは入力欄を設ける設計でした。しかし、シラバスにISBNはほとんど載っていません。探すときに使われない項目を、出品者に入力してもらう必要はないと判断しました。</p>
+                <h5>写真の枚数から技術を選ぶ</h5>
+                <p>フリマで容量を使うのは写真です。先に枚数を見積もり、無料枠に収まるかを確かめてから、データベースなどをまとめて使える Supabase と、公開先の Vercel を選びました。</p>
+                <h5>通知は、開くまで1通</h5>
+                <p>チャットに新着があっても、開くまでは通知を重ねません。1日たったあとに新着があれば、もう一度送ります。</p>
+                <h5>画面を通さない操作を止める仕組み</h5>
+                <p>行ごとに読み書きできる人を決めるRLSと、変更の直前などに自動で動くトリガーを使いました。どの画面から操作しても、同じ制限がかかります。</p>
+                <h5>同じ本への承認を重ねない</h5>
+                <p>1冊に希望者が複数いると、承認が重なるおそれがあります。取引の状態を変えられるのは、データベース内の関数だけにしました。承認するときは対象の行をロックして順番に処理し、ほかの希望者は自動で断ります。</p>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="work work--split" aria-labelledby="todooo">
+          <header class="work-head">
+            <h3 class="work-title" id="todooo">冒険日誌 Todooo</h3>
+            <p class="work-summary">毎日を冒険に見立て、できなかった日も責めないTodoアプリです。</p>
+            <div class="btn-row work-links">
+              <a class="btn btn--primary" href="https://todooo.sakaida0226.workers.dev/">冒険日誌 Todooo のデモを開く</a>
+              <p class="note">ログインなしで試せます。</p>
+            </div>
+          </header>
+
+          <figure class="shots shots--phones">
+            <div class="shots-stage">
+              <img class="shot shot--phone" src="images/todooo-home.webp" width="780" height="1688" alt="冒険日誌 Todooo のホーム画面。ドット絵の島に家と相棒がいて、左上に「1日目」、下にクエスト、日誌、ショップのボタンがある" loading="lazy">
+              <img class="shot shot--phone" src="images/todooo-board.webp" width="780" height="1688" alt="冒険日誌 Todooo の掲示板。「皿洗い」と「今日の授業のレポートを終わらせる」の2枚のクエストが貼られている" loading="lazy">
+            </div>
+            <figcaption>左は相棒が暮らす島（ホーム画面）、右はやることを「クエスト」として貼る掲示板です。</figcaption>
+          </figure>
+
+          <div class="work-side">
+            <dl class="facts">
+              <div><dt>期間</dt><dd><span data-gh="todooo.period">2026年11月6日〜12月27日</span></dd></div>
+              <div><dt>担当</dt><dd>企画・仕様・判断・動作確認（実装は Claude Code と一緒に）</dd></div>
+              <div><dt>技術</dt><dd><ul class="tech-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Canvas 2D</li><li>Cloudflare Workers</li><li>Workers AI</li><li>Durable Objects</li><li>パスキー</li><li>PWA</li></ul></dd></div>
+              <div><dt>公開</dt><dd>デモを公開中。コードは非公開</dd></div>
+            </dl>
+            <section class="record" aria-labelledby="todooo-record">
+              <h4 class="record-title" id="todooo-record">GitHubの記録</h4>
+              <p class="record-commits"><strong><span data-gh="todooo.commits">288</span></strong>コミット</p>
+              <ul class="langs" aria-label="冒険日誌 Todoooの言語の割合" data-gh="todooo.languages">
+                <li><span>JavaScript</span><span class="lang-value">50.1%</span><span class="lang-bar" style="--value: 50.1" aria-hidden="true"></span></li>
+                <li><span>CSS</span><span class="lang-value">22.9%</span><span class="lang-bar" style="--value: 22.9" aria-hidden="true"></span></li>
+                <li><span>HTML</span><span class="lang-value">18.6%</span><span class="lang-bar" style="--value: 18.6" aria-hidden="true"></span></li>
+                <li><span>Python</span><span class="lang-value">8.4%</span><span class="lang-bar" style="--value: 8.4" aria-hidden="true"></span></li>
+              </ul>
+              <p class="note">Pythonは、アプリの組み立てや画像素材の準備に使う補助ツールの分です。</p>
+            </section>
+          </div>
+
+          <div class="story">
+            <section class="story-item">
+              <h4>課題</h4>
+              <div>
+                <p>Todoアプリを開くと、できなかったことが先に目に入り、追われる気持ちになりがちです。疲れている日にも開けるものを目指しました。</p>
+                <!-- 記入例: 予定を立てても続かず、アプリを開くのがつらくなったことがきっかけです。（自分の体験を1〜2文で。書かないなら段落ごと消す） -->
+                <p>【きっかけ】</p>
+              </div>
+            </section>
+            <section class="story-item">
+              <h4>判断と理由</h4>
+              <div>
+                <p>追い立てないための8つのルールを設計書に書き、機能を足すときに照らし合わせます。レベルと経験値は「まだ足りない」という気持ちを生むため廃止し、日数で数える形に変えました。</p>
+              </div>
+            </section>
+            <section class="story-item">
+              <h4>難しかったこと</h4>
+              <div>
+                <p>複数の端末で使うと、古い記録が新しい記録を上書きするおそれがあります。食い違いを見つけたら保存を止め、どちらを残すかを利用者に選んでもらう形にしました。</p>
+              </div>
+            </section>
+            <section class="story-item">
+              <h4>結果</h4>
+              <div>
+                <p>ホーム画面に追加して使えるWebアプリ（PWA）として公開しています。週と月のふりかえりには、AIが手紙を書きます。</p>
+              </div>
+            </section>
+            <details class="more">
+              <summary>冒険日誌 Todooo の判断と仕組みをくわしく読む</summary>
+              <div class="more-body">
+                <h5>ルールの例</h5>
+                <p>「数字は減らない」「連続記録は作らない」などです。やらないことを先に決めました。</p>
+                <h5>AIの手紙を、そのまま出さない</h5>
+                <p>AIの文章は毎回変わります。まず Gemma 3 が書いた手紙に、禁止語がないかを検査します。通らなければ、別のモデルの Llama 3.3 に切り替えます。どちらの文章も使えないときは、用意した定型文を出します。</p>
+                <h5>食い違いの見つけ方</h5>
+                <p>サーバーは、ほかの端末で記録が変わっていたことに気づくと、食い違いを知らせる応答（HTTP 409）を返します。</p>
+                <h5>iPhoneのホーム画面から開くと表示が崩れる</h5>
+                <p>黒い帯が出たり、画面がちらついたりしました。修正とあわせて、設定に版番号を表示しました。手元のスマホで、どの版が動いているかを確かめるためです。</p>
+                <h5>相棒のことばが冷たい</h5>
+                <p>クエストをクリアしたあとのセリフが、冷たく感じられました。そばにいるような温かさが伝わることばに書き直しました。</p>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- 軽音サークルサイトの「担当」は、本人に確認してから足す -->
+        <article class="work work--small" aria-labelledby="keion">
+          <header class="work-head">
+            <h3 class="work-title" id="keion">軽音サークルサイト</h3>
+            <p class="work-summary">サークルの1年を、5つのライブでたどる紹介サイトです。</p>
+            <div class="btn-row work-links">
+              <a class="btn" href="https://github.com/karinkamonohashi/-website">軽音サークルサイトのコードを見る（GitHub）</a>
+            </div>
+          </header>
+
+          <figure class="shots shots--single">
+            <div class="shots-stage">
+              <img class="shot shot--wide" src="images/keion-events.webp" width="1440" height="900" alt="軽音サークルサイトのライブ紹介。左に4月の新歓ライブ、5月のお披露目ライブ、10月の学園祭ライブが縦に並び、右に大きくLIVE EVENTSとある" loading="lazy">
+            </div>
+            <figcaption>ライブを月の順に並べたタイムラインです。</figcaption>
+          </figure>
+
+          <div class="work-side">
+            <dl class="facts">
+              <div><dt>期間</dt><dd>2026年5月</dd></div>
+              <div><dt>技術</dt><dd><ul class="tech-list"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></dd></div>
+              <div><dt>公開</dt><dd>コードのみ。公開デモはありません</dd></div>
+            </dl>
+          </div>
+
+          <div class="story">
+            <section class="story-item">
+              <h4>課題</h4>
+              <div>
+                <p>新入生に、サークルの雰囲気と1年の流れをどう伝えるかが課題でした。</p>
+                <!-- 記入例: 新歓の時期に、活動の様子を聞かれることが多かったのがきっかけです。（自分の体験を1〜2文で。書かないなら段落ごと消す） -->
+                <p>【きっかけ】</p>
+              </div>
+            </section>
+            <section class="story-item">
+              <h4>判断と理由</h4>
+              <div>
+                <p>1年の流れを上から順に読めるよう、5つのライブを縦のタイムラインにしました。ローディング画面と写真のスライドショーも付けています。</p>
+              </div>
+            </section>
+            <section class="story-item">
+              <h4>残っている課題</h4>
+              <div>
+                <p>画像が重く、最大で約0.8MBあります。見出し・線・説明文を時間差で表示する動きも、効いていない可能性があります。</p>
+              </div>
+            </section>
+            <details class="more">
+              <summary>軽音サークルサイトの作りと直すべき点を読む</summary>
+              <div class="more-body">
+                <h5>画面に入ったら表示する</h5>
+                <p>各ライブは、画面に2割入ったところで表示されます。要素が画面に入ったことをブラウザが知らせる機能、Intersection Observer を使っています。</p>
+                <h5>画像が重い理由</h5>
+                <p>拡張子がWebP（軽い画像形式）の7枚のうち、6枚は中身がJPEGのままです。名前を変えるだけでは軽くならないので、画像そのものを変換し直す必要があります。</p>
+                <h5>時間差の表示</h5>
+                <p>コードを見るかぎり、別のCSSが指定を上書きしています。実機ではまだ確かめていません。</p>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <div class="works-note prose">
+          <p>iTLフリマと冒険日誌 Todooo では、企画、仕様、判断、動作確認を私が担当し、実装は Claude Code（コードを書くAI）と一緒に進めました。</p>
+          <p class="note">この2作品の期間、コミット数、言語の割合は、<time data-gh="updatedAt" datetime="2026-12-28">2026年12月28日</time>にGitHubの記録を調べたものです。コミット数はマージを除いています。</p>
+        </div>
       </div>
     </section>
 
-    <!-- ===== Works ===== -->
-    <section id="works" class="section section-alt">
+    <section class="section" id="tech" aria-labelledby="tech-title">
       <div class="wrap">
-        <h2 class="section-title"><span>Works</span>作品</h2>
-
-        <div class="works">
-          <!-- わうわう教科書 -->
-          <article class="work">
-            <div class="work-main">
-              <div class="work-thumb thumb-art thumb-book">
-                <span class="thumb-title">わうわう教科書</span>
-                <span class="thumb-sub">学生同士の教科書マーケット</span>
-              </div>
-              <div class="work-body">
-                <p class="work-tag">個人開発 ／ 企画・設計・開発</p>
-                <h3 class="work-title">わうわう教科書</h3>
-                <p class="work-summary">
-                  同じ学部の学生同士で、教科書を譲り合ったり売り買いしたりできるWebアプリ（学生による非公式サービス）。
-                  授業名で、その授業の教科書を探せます。
-                </p>
-                <ul class="work-points">
-                  <li>お金はアプリで扱わず、受け渡しのときに支払う形に</li>
-                  <li>「欲しい」から受け渡し・お礼まで、取引の流れを設計</li>
-                  <li>チャットはリアルタイムで届き、受け渡し場所は地図のピンで決める</li>
-                </ul>
-                <ul class="stack">
-                  <li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Tailwind CSS</li><li>Vercel</li>
-                </ul>
-              </div>
-            </div>
-            <details class="work-more">
-              <summary>くわしく見る（背景・こだわり・苦労したこと）</summary>
-              <div class="more-grid">
-                <div>
-                  <h4>背景</h4>
-                  <p>
-                    教科書は授業ごとに決まっていて、学期が変わるたびに必要になります。フリマアプリでは送料がかかり、授業名からは探せません。
-                    同じ学部・同じキャンパスの学生同士なら、学内で手渡しでき、卒業する先輩から後輩へ譲ることもできます。
-                  </p>
-                  <p>【作ろうと思ったきっかけ】</p>
-                </div>
-                <div>
-                  <h4>こだわったこと</h4>
-                  <ul>
-                    <li><b>お金をアプリで扱わない。</b>決済の手数料や返金のトラブルを運営が抱えないためです。支払いは受け渡しのときにしてもらい、PayPayの送金リンクの使い方を案内しています。</li>
-                    <li><b>出品の入力を減らす。</b>最初は著者やISBNも入れる設計でしたが、学生が探すときの決め手は授業名なので、授業名を先頭にして著者とISBNの入力をなくしました。</li>
-                    <li><b>本人のデータだけ読み書きできる。</b>データベースは行ごとのアクセス制御（RLS）で守っています。</li>
-                    <li><b>運営費0円。</b>無料枠に収まるかを写真の枚数から見積もってから技術を選びました。</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4>苦労したことと解決</h4>
-                  <ul>
-                    <li><b>大学のアカウントでログインできるか分からなかった。</b>大学の設定でGoogleログインが制限されていると使えないため、最初の段階で確かめる計画にしました。1人でも取引を試せるよう、テスト用アカウントでのログインも用意しました。</li>
-                    <li><b>支払い方の見直し。</b>一度「好きな金額を払う」方式を入れましたが、見直して「決まった値段か0円」の2つにしぼりました。【見直した理由】</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4>数字で見る</h4>
-                  <ul class="nums">
-                    <li><b>約3週間</b><span>設計書から今の形まで</span></li>
-                    <li><b>49回</b><span>コミット</span></li>
-                    <li><b>2言語</b><span>日本語・英語</span></li>
-                  </ul>
-                </div>
-              </div>
-            </details>
-          </article>
-
-          <!-- 冒険日誌 Todooo -->
-          <article class="work">
-            <div class="work-main">
-              <div class="work-thumb">
-                <img src="images/todooo.webp" alt="冒険日誌 Todooo の草原の景色。巻物が落ちている" loading="lazy">
-              </div>
-              <div class="work-body">
-                <p class="work-tag">個人開発 ／ 企画・デザイン・開発</p>
-                <h3 class="work-title">冒険日誌 Todooo</h3>
-                <p class="work-summary">
-                  毎日を冒険ゲームのように感じられる、心に負担をかけないTodoアプリ。
-                  やることを「クエスト」として掲示板に貼り、島で暮らす相棒といっしょに1日を過ごします。
-                </p>
-                <ul class="work-points">
-                  <li>「数字は減らない」「連続記録は作らない」など、追い立てないための8つのルール</li>
-                  <li>相棒が、週と月のふりかえりの手紙をAIで書いてくれる</li>
-                  <li>音はすべて Web Audio API でその場で合成</li>
-                </ul>
-                <ul class="stack">
-                  <li>HTML / CSS / JavaScript</li><li>Web Audio API</li><li>Cloudflare Workers</li><li>Workers AI</li><li>PWA</li>
-                </ul>
-              </div>
-            </div>
-            <details class="work-more">
-              <summary>くわしく見る（背景・こだわり・苦労したこと）</summary>
-              <div class="more-grid">
-                <div>
-                  <h4>背景</h4>
-                  <p>
-                    普通のTodoアプリは、できなかったことが目に入って、追われる気持ちになりがちです。
-                    疲れている日や何もできない日がある人でも、開きたくなるTodoアプリを目指しました。
-                  </p>
-                  <p>【作ろうと思ったきっかけ】</p>
-                </div>
-                <div>
-                  <h4>こだわったこと</h4>
-                  <ul>
-                    <li><b>やらないことのルールを先に決めた。</b>「数字は減らない」「足りない分は見せない」「連続記録は作らない」「ガチャは作らない」など8つのルールを設計書に書き、機能を足すたびに照らし合わせています。</li>
-                    <li><b>休むことも冒険の1日。</b>押すだけでクリアできる休息クエストや、おやすみの日の表示を用意しました。</li>
-                    <li><b>動きは控えめに。</b>1画面で動くものは1〜2個までにして、見ていて落ち着く画面にしています。</li>
-                    <li><b>AIの手紙は無料枠で、キーなしで。</b>Cloudflare Workers AI を使い、相棒の口調で手紙を書きます。モデルが使えないときは次のモデルを試します。</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4>苦労したことと解決</h4>
-                  <ul>
-                    <li><b>iPhoneのホーム画面から開いたときの表示。</b>上下に黒い帯が出たり、起動画面がちらついたりしたため、何度も直しました。スマホでどの版が動いているか確かめられるよう、設定に版の番号を出しました。</li>
-                    <li><b>相棒のことば。</b>クエストをクリアしたあとの相棒のセリフが冷たく感じたので、そばにいるような温かさに書き直しました。</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4>数字で見る</h4>
-                  <ul class="nums">
-                    <li><b>約6週間</b><span>開発期間</span></li>
-                    <li><b>251回</b><span>コミット</span></li>
-                    <li><b>8つ</b><span>テーマを守るルール</span></li>
-                  </ul>
-                </div>
-              </div>
-            </details>
-          </article>
-
-          <!-- 軽音楽サークルのWebサイト -->
-          <article class="work">
-            <div class="work-main">
-              <div class="work-thumb thumb-art thumb-live">
-                <span class="thumb-title">LIVE EVENTS</span>
-                <span class="thumb-sub">軽音楽サークルのWebサイト</span>
-              </div>
-              <div class="work-body">
-                <p class="work-tag">サークルのサイト ／ デザイン・コーディング</p>
-                <h3 class="work-title">iTL軽音楽サークルのWebサイト</h3>
-                <p class="work-summary">
-                  所属する軽音楽サークルの紹介サイト。新歓ライブから追いコンライブまで、1年の活動を縦スクロールで紹介します。
-                </p>
-                <ul class="work-points">
-                  <li>ロゴが出るローディング画面と、ライブ写真のスライドショー</li>
-                  <li>スクロールに合わせて、タイムラインのカードが左右から順に現れる</li>
-                  <li>Instagram・X・YouTube への入り口をフッターにまとめた</li>
-                </ul>
-                <ul class="stack">
-                  <li>HTML</li><li>CSS</li><li>JavaScript</li>
-                </ul>
-                <div class="work-links">
-                  <a href="https://github.com/karinkamonohashi/-website" target="_blank" rel="noopener">ソースコード（GitHub）</a>
-                </div>
-              </div>
-            </div>
-            <details class="work-more">
-              <summary>くわしく見る（背景・こだわり）</summary>
-              <div class="more-grid">
-                <div>
-                  <h4>背景</h4>
-                  <p>新入生にサークルの雰囲気と1年の流れが伝わるサイトとして作りました。</p>
-                  <p>【作ることになったきっかけ・担当した範囲】</p>
-                </div>
-                <div>
-                  <h4>こだわったこと</h4>
-                  <ul>
-                    <li><b>見えた瞬間に動く。</b>Intersection Observer で、要素が2割見えたところでアニメーションを始めています。大きな文字、赤い線、説明文の順に、少しずつ遅らせて出しています。</li>
-                    <li><b>ライブらしい色と文字。</b>赤と黒の線と、大きな透かし文字「LIVE EVENTS」で、ステージの雰囲気を出しました。</li>
-                    <li><b>軽い画像。</b>写真は WebP にして、読み込みを軽くしています。</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4>数字で見る</h4>
-                  <ul class="nums">
-                    <li><b>5つ</b><span>紹介したライブ</span></li>
-                    <li><b>2026年5月</b><span>制作</span></li>
-                  </ul>
-                </div>
-              </div>
-            </details>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Skills ===== -->
-    <section id="skills" class="section">
-      <div class="wrap">
-        <h2 class="section-title"><span>Skills</span>作品で使った技術</h2>
-        <div class="scroll">
-          <table class="skill-table">
-            <thead>
-              <tr><th>技術</th><th>わうわう教科書</th><th>冒険日誌 Todooo</th><th>軽音サークルのサイト</th></tr>
-            </thead>
-            <tbody>
-              <tr><th>HTML / CSS / JavaScript</th><td>●</td><td>●</td><td>●</td></tr>
-              <tr><th>TypeScript</th><td>●</td><td></td><td></td></tr>
-              <tr><th>Next.js / React</th><td>●</td><td></td><td></td></tr>
-              <tr><th>Tailwind CSS</th><td>●</td><td></td><td></td></tr>
-              <tr><th>Supabase（データベース・ログイン・リアルタイム）</th><td>●</td><td></td><td></td></tr>
-              <tr><th>Cloudflare Workers / Workers AI</th><td></td><td>●</td><td></td></tr>
-              <tr><th>Web Audio API</th><td></td><td>●</td><td></td></tr>
-              <tr><th>PWA（ホーム画面に追加できるWebアプリ）</th><td></td><td>●</td><td></td></tr>
-              <tr><th>Git / GitHub</th><td>●</td><td>●</td><td>●</td></tr>
-              <tr><th>Claude Code（AIとの開発）</th><td>●</td><td>●</td><td></td></tr>
+        <h2 class="section-title" id="tech-title">技術</h2>
+        <p class="section-lead">3つの作品で使った技術と、その使いみちです。</p>
+        <!-- 狭い画面ではCSSで縦に並べる。display を変えても表として読み上げられるよう role を書いておく -->
+        <div role="region" aria-label="技術の一覧表">
+          <table class="tech-table" role="table">
+            <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">技術</th><th role="columnheader" scope="col">使った作品</th><th role="columnheader" scope="col">何に使ったか</th></tr></thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th role="rowheader" scope="row">HTML / CSS / JavaScript</th><td role="cell">冒険日誌 Todooo、軽音サークルサイト</td><td role="cell">画面の構造、見た目、動きを作る</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Next.js / TypeScript</th><td role="cell">iTLフリマ</td><td role="cell">画面とサーバーの処理をまとめて作り、データの型を決めて間違いに早く気づく</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Tailwind CSS / Vercel</th><td role="cell">iTLフリマ</td><td role="cell">決まった単位で見た目を整え、アプリを公開する</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Supabase</th><td role="cell">iTLフリマ</td><td role="cell">データの保存と、行ごとのアクセス制限</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Canvas 2D</th><td role="cell">冒険日誌 Todooo</td><td role="cell">島の地面、人や動物、ボタンなどの部品を描く</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Cloudflare Workers / Durable Objects</th><td role="cell">冒険日誌 Todooo</td><td role="cell">画面の配信、手紙やログインの処理、利用者ごとの記録の保管</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Workers AI</th><td role="cell">冒険日誌 Todooo</td><td role="cell">ふりかえりの手紙を書く</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">パスキー / PWA</th><td role="cell">冒険日誌 Todooo</td><td role="cell">顔認証などでログインして機種変更後も記録を戻せるようにし、ホーム画面から開けるようにする</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Intersection Observer</th><td role="cell">軽音サークルサイト</td><td role="cell">画面に入ったライブを表示する</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Git / GitHub</th><td role="cell">3作品すべて</td><td role="cell">コードの保管と、変更の記録</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- ===== Contact ===== -->
-    <section id="contact" class="section section-alt">
-      <div class="wrap contact">
-        <h2 class="section-title"><span>Contact</span>連絡先</h2>
-        <p>お気軽にご連絡ください。</p>
-        <p class="contact-mail">【メールアドレス】</p>
-        <div class="contact-links">
-          <a class="btn" href="https://github.com/karinkamonohashi" target="_blank" rel="noopener">GitHub</a>
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 class="section-title" id="about-title">自己紹介</h2>
+        <div class="prose">
+          <p>中央大学 国際情報学部（iTL）【学年】の【名前】です。Webアプリを個人で開発しています。</p>
+          <!-- 下書き（次の2段落）。本人の文章をもとに作成。TOEICの掲載は本人確認済み -->
+          <p>プログラミングを始めたとき、書いたコードが思ったとおりに動くことがおもしろく、デザインも含めて自分で形にできるところが好きになりました。小学生のころから絵を描いていて、画面のデザインも自分で考えています。</p>
+          <p>知らない環境に自分から入っていくことを続けてきました。高校卒業後にフィリピン、大学1年で韓国に留学しました。英語は毎日続けていて、大学1年の冬のTOEICは835点です。</p>
+          <p>作るときに大事にしているのは、使う人の負担を減らすことと、なぜその作りにしたかを説明できることです。</p>
         </div>
+
+        <h3 class="sub-title">活動・経験</h3>
+        <dl class="career">
+          <div>
+            <dt>チーム開発</dt>
+            <dd>
+              <p><strong>DevFest GDGoC Japan Hackathon 2026 決勝進出（9チーム）。</strong>4人チームで、混雑を避けた旅程を作るWebアプリ「IntenTrip」を制作しました。</p>
+              <p>私の担当は実装ではなく、利用者の視点からの検証です。スマホの実機でさわって使いにくい所を洗い出し、アプリ内のミッション25個の作成とプレゼンも受け持ちました。</p>
+              <p><a href="https://intentrip-29919508404.asia-northeast1.run.app/?example&amp;lang=ja">IntenTripの京都デモを開く</a></p>
+            </dd>
+          </div>
+          <div>
+            <dt>インターン</dt>
+            <dd>
+              <p><strong>リクナビのインターンシップ 最優秀賞（約12チーム中）。</strong>大学1年の5月ごろに参加し、就活で同世代と自分を比べてしまう学生に向けた、1日密着の動画をチームで企画しました。</p>
+              <p>メンバーでただ一人、東京の大学に通っていたので、周りの学生数人に話を聞き、その意見を企画に持ち込みました。就活の知識は少なかったため、分からないことはその場で質問し、案も積極的に出しました。発表も担当しました。</p>
+            </dd>
+          </div>
+          <div>
+            <dt>アルバイト</dt>
+            <!-- 記入欄: 教えるときに工夫したことを1〜2文で足す -->
+            <dd><p>個別指導の講師。</p></dd>
+          </div>
+          <div>
+            <dt>留学</dt>
+            <dd><p>フィリピン（高校卒業後）、韓国（大学1年）。</p></dd>
+          </div>
+        </dl>
+
+        <h3 class="sub-title">作るときの進め方</h3>
+        <ol class="steps">
+          <li><h4>決める</h4><p>誰の何を解決するかと、何を作らないかを先に決めます。理由も設計書に残します。</p></li>
+          <li><h4>AIと作る</h4><p>仕様を伝え、実装は Claude Code と進めます。出てきたものを動かして確かめ、採用するかは私が判断します。</p></li>
+          <li><h4>使って直す</h4><p>スマホの実機でさわり、気になったところを直します。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 class="section-title" id="contact-title">連絡先</h2>
+        <p>作品についてのご質問や、面接のご連絡はメールでお願いします。</p>
+        <dl class="contact-list">
+          <!-- 記入例: <a href="mailto:name@example.com">name@example.com</a> -->
+          <div><dt>メール</dt><dd>【メールアドレス】</dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/karinkamonohashi">karinkamonohashi</a></dd></div>
+        </dl>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
+    <div class="wrap footer-inner">
       <p>© 2026 【名前】</p>
+      <a href="#top">ページの先頭へ戻る</a>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var button = document.querySelector(".theme-toggle");
+      var osDark = matchMedia("(prefers-color-scheme: dark)");
+      function isDark() { return root.dataset.theme ? root.dataset.theme === "dark" : osDark.matches; }
+      function sync() { button.setAttribute("aria-checked", String(isDark())); }
+      button.addEventListener("click", function () {
+        root.dataset.theme = isDark() ? "light" : "dark";
+        try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+        sync();
+      });
+      osDark.addEventListener("change", sync);
+      sync();
+      button.hidden = false;
+
+      // 印刷のときだけ詳細を開き、終わったら元に戻す
+      var opened = [];
+      addEventListener("beforeprint", function () {
+        opened = Array.from(document.querySelectorAll("details:not([open])"));
+        opened.forEach(function (d) { d.open = true; });
+      });
+      addEventListener("afterprint", function () {
+        opened.forEach(function (d) { d.open = false; });
+        opened = [];
+      });
+    })();
+  </script>
 </body>
 </html>
