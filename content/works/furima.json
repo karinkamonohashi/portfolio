@@ -1,32 +1,30 @@
 {
   "order": 1,
-  "featured": true,
   "draft": false,
   "name": "iTLフリマ",
-  "summary": "教科書を授業名から|探せるフリマアプリ",
-  "reason": "一般のフリマアプリでは授業名から教科書を探せないため、同じ学部の学生どうしで売り買いできるアプリを作りました。",
-  "short": "教科書のフリマアプリ",
-  "tag": "大学のログインが必要",
-  "color": { "light": "#f7d984", "dark": "#665327" },
-  "screens": {
-    "style": "phone",
-    "images": [
-      { "src": "images/itl-furima-home.webp", "width": 780, "height": 1688, "alt": "iTLフリマの画面。授業名で探せる検索欄の下に、教科書が並ぶ" }
-    ]
-  },
+  "scene": { "title": "授業の教科書を|買うとき", "art": "images/art/furima.svg", "provisional": true },
+  "summary": "教科書を授業名から探せる|フリマアプリです。",
+  "role": "企画、仕様の決定、動作確認",
+  "build": "AIと一緒",
+  "tech": "Next.js、|TypeScript、|Supabase",
+  "future": "通報のボタンをつけ、教科書以外の物も出品できるようにします。",
+  "topNote": "出品は見本です。",
+  "screens": [
+    { "src": "images/itl-furima-home.webp", "width": 780, "height": 1688, "alt": "iTLフリマの画面。授業名で探せる検索欄の下に、教科書が並ぶ" },
+    { "src": "images/itl-furima-trade.webp", "width": 780, "height": 1688, "alt": "iTLフリマの画面。受け渡しの日時と場所をチャットで相談している" }
+  ],
+  "links": [
+    { "label": "ログインなしで試す", "url": "https://itl-frima-demo.vercel.app/" },
+    { "label": "公開中のアプリを開く", "url": "https://wauwaukyoukasho.vercel.app/" }
+  ],
+  "note": "公開中のアプリの利用には、大学のGoogleアカウントが必要です。コードは公開していません。画面の出品と人物は見本です。",
   "detailScreens": [
     { "src": "images/itl-furima-home.webp", "width": 780, "height": 1688, "alt": "ホーム画面。検索欄の下に、教科書の出品が3列で並ぶ", "caption": "授業名で探す" },
     { "src": "images/itl-furima-listing.webp", "width": 780, "height": 1688, "alt": "出品の画面。「情報システム論」の教科書の表紙と、1,200円の値段", "caption": "「欲しい！」|を送る" },
     { "src": "images/itl-furima-trade.webp", "width": 780, "height": 1688, "alt": "やりとりの画面。受け渡しの日時と場所をチャットで相談している", "caption": "チャットで|受け渡しを決める" }
   ],
-  "role": "企画、仕様の決定、動作確認|（実装はAIと一緒に進めました）",
   "period": "2026年11〜12月",
-  "tech": "Next.js、TypeScript、Supabase",
   "repo": "karinkamonohashi/wauwaukyoukasho",
-  "links": [
-    { "label": "デモを開く", "url": "https://wauwaukyoukasho.vercel.app/", "quiet": true }
-  ],
-  "note": "利用には大学のGoogleアカウントが必要です。コードは公開していません。画面の出品と人物は見本です。",
   "origin": "",
   "sections": [
     {
@@ -38,9 +36,11 @@
     {
       "title": "工夫した点",
       "items": [
-        { "heading": "出品の入力項目を減らした", "text": "当初は著者とISBN（本の識別番号）の入力欄も考えていました。しかし、シラバスにはISBNがほとんど載っていなかったため、この2つをなくし、授業名での検索を中心にしました。" },
-        { "heading": "アプリ内では決済をしない", "text": "手数料や返金のトラブルを運営側が抱えないように、支払いはアプリの外で行う形にしました。",
-          "image": { "src": "images/itl-furima-payment.webp", "width": 748, "height": 292, "alt": "やりとりの画面の一部。「受け取って支払いました」のボタンと、「支払い：PayPay」の表示", "caption": "受け取りと支払いを確認する画面" } },
+        {
+          "heading": "受け取りと支払いの確認",
+          "text": "受け渡しが終わったら、やりとりの画面で「受け取って支払いました」を押します。支払いはアプリの外で行います。",
+          "image": { "src": "images/itl-furima-payment.webp", "width": 748, "height": 292, "alt": "やりとりの画面の一部。「受け取って支払いました」のボタンと、「支払い：PayPay」の表示", "caption": "受け取りと支払いを確認する画面" }
+        },
         { "heading": "通知を送りすぎない", "text": "チャットの通知は、相手が開くまで1通だけ送ります。1日たったあとに新しいメッセージが届いた場合は、もう一度送ります。" }
       ]
     },
@@ -57,8 +57,5 @@
       ]
     }
   ],
-  "more": {
-    "title": "希望者が重なったときの処理",
-    "text": "1冊に複数の希望者がいると、承認が重なるおそれがあります。承認はデータベースの中で1件ずつ順番に処理し、ほかの希望者には自動で断りを入れる形にしました。"
-  }
+  "more": { "title": "希望者が重なったときの処理", "text": "1冊に複数の希望者がいると、承認が重なるおそれがあります。承認はデータベースの中で1件ずつ順番に処理し、ほかの希望者には自動で断りを入れる形にしました。" }
 }

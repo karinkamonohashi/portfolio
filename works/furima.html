@@ -5,84 +5,85 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>iTLフリマ｜【名前】</title>
-  <meta name="description" content="iTLフリマ。教科書を授業名から探せるフリマアプリ">
+  <meta name="description" content="iTLフリマ。教科書を授業名から探せるフリマアプリです。">
   <meta property="og:title" content="iTLフリマ｜【名前】">
-  <meta property="og:description" content="iTLフリマ。教科書を授業名から探せるフリマアプリ">
+  <meta property="og:description" content="iTLフリマ。教科書を授業名から探せるフリマアプリです。">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500&display=swap">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
-  <header class="head">
-    <div class="wrap">
-      <a class="me" href="../index.html">【名前】</a>
-      <nav aria-label="メニュー">
-        <ul>
-          <li><a href="../index.html#works">作品</a></li>
-          <li><a href="../index.html#awards">実績</a></li>
-          <li><a href="../index.html#about">自分について</a></li>
-          <li><a href="../index.html#contact">連絡先</a></li>
-        </ul>
-      </nav>
-    </div>
+  <header class="wrap head">
+    <a href="../index.html">【名前】</a>
+    <nav aria-label="メニュー">
+      <ul>
+        <li><a href="../index.html#works">作品</a></li>
+        <li><a href="../index.html#awards">実績</a></li>
+        <li><a href="../index.html#skills">技術</a></li>
+        <li><a href="../index.html#contact">連絡先</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main id="main" tabindex="-1">
-    <div class="stage" style="--light: #f7d984; --dark: #665327">
-      <div class="wrap top">
-        <a class="back" href="../index.html#works">作品一覧へ戻る</a>
-        <h1 class="display">iTLフリマ</h1>
-        <p class="title"><span class="n">教科書を授業名から</span><span class="n">探せるフリマアプリ</span></p>
+    <div class="top">
+      <div class="wrap">
+        <a class="link small" href="../index.html#furima">作品一覧へ戻る</a>
+        <h1>iTLフリマ</h1>
+        <p class="sum"><span class="n">教科書を授業名から探せる</span><span class="n">フリマアプリです。</span></p>
         <div class="strip">
-          <figure><div class="shot"><img src="../images/itl-furima-home.webp" width="780" height="1688" alt="ホーム画面。検索欄の下に、教科書の出品が3列で並ぶ"></div><figcaption>授業名で探す</figcaption></figure>
-          <figure><div class="shot"><img src="../images/itl-furima-listing.webp" width="780" height="1688" alt="出品の画面。「情報システム論」の教科書の表紙と、1,200円の値段"></div><figcaption><span class="n">「欲しい！」</span><span class="n">を送る</span></figcaption></figure>
-          <figure><div class="shot"><img src="../images/itl-furima-trade.webp" width="780" height="1688" alt="やりとりの画面。受け渡しの日時と場所をチャットで相談している"></div><figcaption><span class="n">チャットで</span><span class="n">受け渡しを決める</span></figcaption></figure>
+          <figure class="shot"><img src="../images/itl-furima-home.webp" width="780" height="1688" alt="ホーム画面。検索欄の下に、教科書の出品が3列で並ぶ"><figcaption>授業名で探す</figcaption></figure>
+          <figure class="shot"><img src="../images/itl-furima-listing.webp" width="780" height="1688" alt="出品の画面。「情報システム論」の教科書の表紙と、1,200円の値段"><figcaption><span class="n">「欲しい！」</span><span class="n">を送る</span></figcaption></figure>
+          <figure class="shot"><img src="../images/itl-furima-trade.webp" width="780" height="1688" alt="やりとりの画面。受け渡しの日時と場所をチャットで相談している"><figcaption><span class="n">チャットで</span><span class="n">受け渡しを決める</span></figcaption></figure>
         </div>
       </div>
     </div>
 
-    <div class="wrap">
-      <dl class="facts">
-        <div><dt>担当</dt><dd><span class="n">企画、仕様の決定、動作確認</span><span class="n">（実装はAIと一緒に進めました）</span></dd></div>
-        <div><dt>時期</dt><dd>2026年11月28日〜12月28日</dd></div>
-        <div><dt>技術</dt><dd>Next.js、TypeScript、Supabase</dd></div>
-        <div class="few"><dt>コミット数（変更を記録した回数）</dt><dd>97</dd></div>
-      </dl>
-      <div class="try">
-        <a class="btn sub" href="https://wauwaukyoukasho.vercel.app/">デモを開く<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-        <p class="small">利用には大学のGoogleアカウントが必要です。コードは公開していません。画面の出品と人物は見本です。</p>
-      </div>
-    </div>
-
-    <div class="wrap read">
+    <div class="wrap about">
+      <section>
+        <h2>概要</h2>
+        <div>
+          <dl class="facts">
+          <div><dt>担当</dt><dd>企画、仕様の決定、動作確認</dd></div>
+          <div><dt>実装</dt><dd>AIと一緒</dd></div>
+          <div><dt>技術</dt><dd><span class="n">Next.js、</span><span class="n">TypeScript、</span><span class="n">Supabase</span></dd></div>
+          <div><dt>時期</dt><dd>2026年11月28日〜12月28日</dd></div>
+          <div><dt>記録</dt><dd><span class="n">97回</span><span class="n">（変更を記録したコミットの数）</span></dd></div>
+          <div><dt>これから</dt><dd>通報のボタンをつけ、教科書以外の物も出品できるようにします。</dd></div>
+          </dl>
+          <p class="links"><a class="link" href="https://itl-frima-demo.vercel.app/">ログインなしで試す</a><a class="link" href="https://wauwaukyoukasho.vercel.app/">公開中のアプリを開く</a></p>
+          <p class="small">公開中のアプリの利用には、大学のGoogleアカウントが必要です。コードは公開していません。画面の出品と人物は見本です。</p>
+        </div>
+      </section>
       <!-- 記入欄【きっかけ】: 作ろうと思った自分の体験を、content/works/furima.json の "origin" に1〜2文で書くと、最初の文のあとに出ます -->
       <section>
-        <h2 class="title">作った理由</h2>
+        <h2>作った理由</h2>
         <div>
           <p>大学の教科書は授業ごとに決まっていますが、一般のフリマアプリでは授業名から探せず、送料もかかります。同じ学部の学生どうしなら学内で手渡しできると考え、学部内で使うフリマアプリを作りました。</p>
         </div>
       </section>
       <section>
-        <h2 class="title">工夫した点</h2>
+        <h2>工夫した点</h2>
         <div>
-          <h3>出品の入力項目を減らした</h3>
-          <p>当初は著者とISBN（本の識別番号）の入力欄も考えていました。しかし、シラバスにはISBNがほとんど載っていなかったため、この2つをなくし、授業名での検索を中心にしました。</p>
-          <h3>アプリ内では決済をしない</h3>
-          <p>手数料や返金のトラブルを運営側が抱えないように、支払いはアプリの外で行う形にしました。</p>
-          <figure class="cutout"><div class="shot"><img src="../images/itl-furima-payment.webp" width="748" height="292" loading="lazy" alt="やりとりの画面の一部。「受け取って支払いました」のボタンと、「支払い：PayPay」の表示"></div><figcaption>受け取りと支払いを確認する画面</figcaption></figure>
+          <h3>受け取りと支払いの確認</h3>
+          <p>受け渡しが終わったら、やりとりの画面で「受け取って支払いました」を押します。支払いはアプリの外で行います。</p>
+          <figure class="cutout"><img src="../images/itl-furima-payment.webp" width="748" height="292" loading="lazy" alt="やりとりの画面の一部。「受け取って支払いました」のボタンと、「支払い：PayPay」の表示"><figcaption>受け取りと支払いを確認する画面</figcaption></figure>
           <h3>通知を送りすぎない</h3>
           <p>チャットの通知は、相手が開くまで1通だけ送ります。1日たったあとに新しいメッセージが届いた場合は、もう一度送ります。</p>
         </div>
       </section>
       <section>
-        <h2 class="title">苦労した点</h2>
+        <h2>苦労した点</h2>
         <div>
           <h3>取引中のデータを守る仕組み</h3>
           <p>取引中の出品を削除すると、相手のチャットまで消えてしまう問題がありました。承認後に値段を変えられる問題もありました。画面のボタンを隠すだけでは、画面を通さない操作を防げません。そのため、データを保管するデータベース側で禁止しました。</p>
         </div>
       </section>
       <section>
-        <h2 class="title">現在の状態</h2>
+        <h2>現在の状態</h2>
         <div>
           <p>学生による非公式の試作版として公開しています。出品を編集できるのは本人だけで、取引とチャットは当事者だけが見られます。日本語と英語に対応しています。</p>
         </div>
@@ -93,14 +94,10 @@
       </details>
     </div>
 
-    <aside class="stage blend next" style="--light: #47aba9; --dark: #47aba9" aria-label="次の作品">
-      <div class="wrap">
-        <p>次の作品</p>
-        <p class="voice"><span class="n">できなかった日も</span><span class="n">責めない</span><span class="n">Todoアプリ</span></p>
-        <a class="btn" href="todooo.html">冒険日誌 Todooo を見る<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-      </div>
-    </aside>
-    <div class="wrap home"><a class="back" href="../index.html">トップへ戻る</a></div>
+    <nav class="wrap links end" aria-label="ほかの作品">
+      <a class="link" href="todooo.html">次の作品：冒険日誌 Todooo</a>
+      <a class="link" href="../index.html#furima">作品一覧へ戻る</a>
+    </nav>
   </main>
 </body>
 </html>

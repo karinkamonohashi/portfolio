@@ -1,36 +1,52 @@
 {
   "order": 4,
-  "featured": false,
   "draft": true,
   "name": "作品の名前",
-  "summary": "〜できる|Webアプリ",
-  "reason": "作った理由を、1〜2文で。",
-  "short": "15字くらいの説明",
-  "tag": "",
-  "credit": "",
-  "color": { "light": "#e3dcf0", "dark": "#3a3350" },
-  "screens": {
-    "style": "phone",
-    "images": [
-      { "src": "images/ファイル名.webp", "width": 780, "height": 1688, "alt": "画面に何が写っているかの説明" }
-    ]
-  },
+  "scene": { "title": "使う場面|（〜のとき）", "art": "" },
+  "summary": "〜できる|Webアプリです。",
+  "topText": "",
+  "role": "自分が担当したこと",
+  "build": "実装をどう進めたか",
+  "tech": "使った技術",
+  "future": "これからすること",
+  "topNote": "",
+  "screens": [
+    { "src": "images/ファイル名.webp", "width": 780, "height": 1688, "alt": "画面に何が写っているかの説明" }
+  ],
+  "links": [
+    { "label": "ログインなしで試す", "url": "https://example.com/" }
+  ],
+  "note": "",
   "detailScreens": [
     { "src": "images/ファイル名.webp", "width": 780, "height": 1688, "alt": "画面に何が写っているかの説明", "caption": "画面の短い説明" }
   ],
-  "role": "自分が担当したこと",
   "period": "2027年1月",
-  "tech": "使った技術",
   "repo": "",
-  "links": [
-    { "label": "デモを開く", "url": "https://example.com/" }
-  ],
-  "note": "",
   "origin": "",
   "sections": [
-    { "title": "作った理由", "items": [{ "text": "どんな問題があり、なぜ作ったかを2〜3文で。" }] },
-    { "title": "工夫した点", "items": [{ "heading": "何をしたかを短く", "text": "理由と、したことを2〜3文で。" }] },
-    { "title": "苦労した点", "items": [{ "heading": "何の問題かを短く", "text": "どう解決したかを2〜3文で。" }] },
-    { "title": "現在の状態", "items": [{ "text": "いまどうなっているか。" }] }
+    {
+      "title": "作った理由",
+      "items": [
+        { "text": "どんな問題があり、なぜ作ったかを2〜3文で。" }
+      ]
+    },
+    {
+      "title": "工夫した点",
+      "items": [
+        { "heading": "何をしたかを短く", "text": "したことを2〜3文で。" }
+      ]
+    },
+    {
+      "title": "苦労した点",
+      "items": [
+        { "heading": "何の問題かを短く", "text": "どう解決したかを2〜3文で。" }
+      ]
+    },
+    {
+      "title": "現在の状態",
+      "items": [
+        { "text": "いまどうなっているか。" }
+      ]
+    }
   ]
 }

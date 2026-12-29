@@ -17,20 +17,8 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 
 // この目印があるHTMLだけを、作品が消えたときに片づける
 const MARK = "<!-- 自動生成: scripts/build.mjs が content/ から作りました。直すときは content/ のほうを直してください。 -->";
-const MAX_FEATURED = 3;
-
-// 台の上に載る文字の色。style.css の --ink と同じ値にする(テストで確かめている)
-export const INK = { light: "#1b2422", dark: "#f0f3f1" };
-// blend の暗い台は、明るい台の65%の明るさ。style.css の .blend と同じ値にする
-const BLEND_DIM = 0.65;
-
-// 見せ方の種類と、必要な画像の枚数
-const STYLES = {
-  phone: { count: [1, 1], help: "縦長の画面を1枚" },
-  phones: { count: [2, 2], help: "縦長の画面を2枚" },
-  wide: { count: [1, 2], help: "横長の画面を1枚。2枚目を置くと、スマホではそちらを出す" },
-  blend: { count: [3, 3], help: "台の色に溶け込む横長の画面を1枚と、スマホで出す縦長の画面を2枚" },
-};
+// トップのページ内リンクで使っている名前
+const RESERVED = ["main", "works", "about", "awards", "skills", "contact"];
 
 /** 利用者にそのまま見せてよいエラー */
 export class UserError extends Error {}
@@ -84,22 +72,10 @@ export async function loadWorks(root = ROOT) {
   return works.sort((a, b) => a.order - b.order);
 }
 
-/** 2色のコントラスト比(WCAG) */
-export function contrast(a, b) {
-  const luminance = (hex) => {
-    const [r, g, bl] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
-      .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
-    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
-  };
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-}
-
-const darken = (hex) =>
-  "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * BLEND_DIM).toString(16).padStart(2, "0")).join("");
-
 const isText = (value) => typeof value === "string" && value.trim() !== "";
 const list = (value) => (Array.isArray(value) ? value : []);
+
+const exists = (root, file) => access(path.join(root, file)).then(() => true, () => false);
 
 /** 直すべき所を、日本語の文の配列で返す。空なら問題なし */
 export async function validate({ site, works, root }) {
@@ -111,11 +87,10 @@ export async function validate({ site, works, root }) {
   };
 
   const siteFile = "content/site.json";
-  need(siteFile, site, ["name", "affiliation", "job", "email", "github", "headline", "proof", "description", "about"]);
+  need(siteFile, site, ["name", "affiliation", "job", "email", "github", "headline", "intro", "description", "about"]);
   need(siteFile, site.awards, ["awards.title"]);
-  need(siteFile, site.making, ["making.title", "making.note"]);
   need(siteFile, site.skills, ["skills.title", "skills.note"]);
-  for (const key of ["awards.items", "activities", "skills.groups", "making.steps"]) {
+  for (const key of ["awards.items", "activities", "skills.groups"]) {
     const value = key.split(".").reduce((object, part) => object?.[part], site);
     if (!Array.isArray(value)) errors.push(`${siteFile}: 「${key}」がありません。[ ] で囲んだ一覧を入れてください。`);
   }
@@ -125,7 +100,7 @@ export async function validate({ site, works, root }) {
       errors.push(`${siteFile}: 実績の work「${award.work}」に当たる content/works/${award.work}.json がありません。`);
     }
   }
-  for (const row of [...list(site.activities), ...list(site.making?.steps)]) need(siteFile, row, ["label", "value"]);
+  for (const row of list(site.activities)) need(siteFile, row, ["label", "value"]);
 
   // 技術の value は空でもよい(その行は画面に出ない)
   for (const row of list(site.skills?.groups)) need(siteFile, row, ["label"]);
@@ -134,11 +109,12 @@ export async function validate({ site, works, root }) {
   const seenOrder = new Map();
   for (const work of works) {
     const { file, slug } = work;
-    need(file, work, ["name", "summary", "reason", "short", "role", "tech"]);
+    need(file, work, ["name", "summary", "role", "build", "tech"]);
 
     if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) {
       errors.push(`${file}: ファイル名は、半角の小文字・数字・ハイフンだけにしてください(ページのURLになります)。`);
     }
+    if (RESERVED.includes(slug)) errors.push(`${file}: 「${slug}」はトップのほかの場所で使っている名前です。違うファイル名にしてください。`);
     const twin = seenSlug.get(slug.toLowerCase());
     if (twin) errors.push(`${file}: ${twin} と名前(slug)が重なっています。どちらかのファイル名を変えてください。`);
     seenSlug.set(slug.toLowerCase(), file);
@@ -150,47 +126,27 @@ export async function validate({ site, works, root }) {
 
     if (!isText(work.period)) errors.push(`${file}: 「period」に時期を入れてください(例: 2026年11月)。`);
 
-    // 台の色と文字
-    const style = work.screens?.style;
-    const colors = { light: work.color?.light, dark: work.color?.dark };
-    for (const mode of style === "blend" ? ["light"] : ["light", "dark"]) {
-      if (!/^#[0-9a-f]{6}$/i.test(colors[mode] ?? "")) {
-        errors.push(`${file}: 「color.${mode}」を #f7d984 のような6けたの色で書いてください。`);
-        colors[mode] = null;
-      }
-    }
-    if (style === "blend") colors.dark = colors.light && darken(colors.light);
-    for (const [mode, name, advice] of [["light", "ライト", "明るく"], ["dark", "ダーク", "暗く"]]) {
-      const ratio = colors[mode] && contrast(colors[mode], INK[mode]);
-      if (ratio && ratio < 4.5) {
-        const key = style === "blend" ? "color.light" : `color.${mode}`;
-        const hint = style === "blend" && mode === "dark" ? "暗く(blend のダークは color.light の65%の明るさ)" : advice;
-        errors.push(`${file}: 「${key}」と文字のコントラストが、${name}で ${ratio.toFixed(1)}:1 です。4.5:1 以上になるよう、もっと${hint}してください。`);
-      }
+    // 選ぶ所の絵。なければ、画面の画像を代わりに使う
+    const { art } = work.scene ?? {};
+    if (art && !(await exists(root, art))) {
+      errors.push(`${file}: 絵 ${art} が見つかりません。ファイルを置くか、「scene.art」を "" にしてください。`);
     }
 
     // 画像
-    if (!Object.hasOwn(STYLES, style ?? "")) {
-      const choices = Object.entries(STYLES).map(([key, { help }]) => `${key}(${help})`).join("、");
-      errors.push(`${file}: 「screens.style」は次のどれかにしてください: ${choices}`);
-    } else {
-      const [min, max] = STYLES[style].count;
-      const count = list(work.screens.images).length;
-      if (count < min || count > max) {
-        errors.push(`${file}: 「screens.images」が ${count} 枚です。${style} は ${STYLES[style].help}にしてください。`);
-      }
+    const shots = list(work.screens);
+    if (shots.length < 1 || shots.length > 2) {
+      errors.push(`${file}: 「screens」が ${shots.length} 枚です。トップに出す画面を、1枚か2枚入れてください。`);
     }
     const cutouts = list(work.sections).flatMap((s) => list(s.items)).map((item) => item.image).filter(Boolean);
     if (!list(work.detailScreens).length) errors.push(`${file}: 「detailScreens」に、画像を1枚以上入れてください。`);
-    for (const image of [...list(work.screens?.images), ...list(work.detailScreens), ...cutouts]) {
+    for (const image of [...shots, ...list(work.detailScreens), ...cutouts]) {
       if (!isText(image.src)) {
         errors.push(`${file}: 画像の「src」がありません(例: images/sample.webp)。`);
         continue;
       }
       if (!isText(image.alt)) errors.push(`${file}: ${image.src} の「alt」がありません。何が写っているかを書いてください。`);
       if (!(image.width > 0 && image.height > 0)) errors.push(`${file}: ${image.src} の「width」と「height」に、画像の大きさを入れてください。`);
-      const exists = await access(path.join(root, image.src)).then(() => true, () => false);
-      if (!exists) errors.push(`${file}: 画像 ${image.src} が見つかりません。ファイルを置くか、「src」を直してください。`);
+      if (!(await exists(root, image.src))) errors.push(`${file}: 画像 ${image.src} が見つかりません。ファイルを置くか、「src」を直してください。`);
     }
 
     // 本文とリンク
@@ -207,10 +163,6 @@ export async function validate({ site, works, root }) {
     }
   }
 
-  const featured = works.filter((w) => w.featured && !w.draft);
-  if (featured.length > MAX_FEATURED) {
-    errors.push(`トップに大きく出せるのは ${MAX_FEATURED} 件までです。今は ${featured.map((w) => w.file).join("、")} です。どれかの「featured」を false にしてください。`);
-  }
   return errors;
 }
 
@@ -230,15 +182,23 @@ export function formatPeriod(first, last) {
 
 // ---- 部品 ----
 
-const ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const FONT = "https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500&display=swap";
 
-const stageStyle = ({ color }) => `style="--light: ${color.light}; --dark: ${color.dark ?? color.light}"`;
-const stageClass = ({ screens }) => `stage${screens.style === "blend" ? " blend" : ""}`;
+const isWide = (image) => image.width > image.height;
+const isNight = ({ scene }) => (scene?.night ? " night" : "");
 
 const img = ({ src, width, height, alt }, base = "", lazy = false) =>
   `<img src="${base}${escapeHtml(src)}" width="${Number(width)}" height="${Number(height)}"${lazy ? ' loading="lazy"' : ""} alt="${plain(alt)}">`;
 
-const shot = (image, base, lazy) => `<div class="shot">${img(image, base, lazy)}</div>`;
+const row = ([label, value]) => `
+          <div><dt>${format(label)}</dt><dd>${format(value)}</dd></div>`;
+
+/** 値のある行だけを並べる */
+const rows = (entries) => entries.filter(([, value]) => isText(value)).map(row).join("");
+
+/** 最初のリンクと「詳しく見る」には、どの作品のものかを読み上げ用に付ける */
+const link = (work, href, label) =>
+  `<a class="link" href="${escapeHtml(href)}">${format(label)}<span class="vh">（${plain(work.name)}）</span></a>`;
 
 function page({ site, title, description, base, body }) {
   const home = base ? "../index.html" : "";
@@ -254,22 +214,23 @@ ${MARK}
   <meta property="og:title" content="${meta.title}">
   <meta property="og:description" content="${meta.description}">
   <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="${FONT}">
   <link rel="stylesheet" href="${base}style.css">
 </head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
-  <header class="head">
-    <div class="wrap">
-      <a class="me" href="${base}index.html">${plain(site.name)}</a>
-      <nav aria-label="メニュー">
-        <ul>
-          <li><a href="${home}#works">作品</a></li>
-          <li><a href="${home}#awards">実績</a></li>
-          <li><a href="${home}#about">自分について</a></li>
-          <li><a href="${home}#contact">連絡先</a></li>
-        </ul>
-      </nav>
-    </div>
+  <header class="wrap head">
+    <a href="${base}index.html">${plain(site.name)}</a>
+    <nav aria-label="メニュー">
+      <ul>
+        <li><a href="${home}#works">作品</a></li>
+        <li><a href="${home}#awards">実績</a></li>
+        <li><a href="${home}#skills">技術</a></li>
+        <li><a href="${home}#contact">連絡先</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main id="main" tabindex="-1">
@@ -282,183 +243,169 @@ ${body}
 
 // ---- トップ ----
 
-/** 台に置く画面。見せ方は style.css の .k-<種類> が決める */
-function screens({ style, images }, lazy) {
-  if (style === "phone") return `<div class="pic">${shot(images[0], "", lazy)}</div>`;
-  if (style === "phones") return `<div class="pic pair">${images.map((i) => shot(i, "", lazy)).join("")}</div>`;
-  const [wide, ...mobile] = images;
-  if (style === "blend") {
-    return `<div class="pic sea">${img(wide, "", lazy)}</div>
-          <div class="pic pair">${mobile.map((i) => shot(i, "", lazy)).join("")}</div>`;
-  }
-  if (!mobile.length) return `<div class="pic">${shot(wide, "", lazy)}</div>`;
-  return `<div class="pic pc">${shot(wide, "", lazy)}</div>
-          <div class="pic sp">${shot(mobile[0], "", lazy)}</div>`;
-}
+/** 選ぶ所の1件。場面と絵がない作品は、名前と画面の画像を出す */
+const choice = (work, art) => `
+        <li><a href="#${work.slug}"><span class="art">${art ?? img({ ...work.screens[0], alt: "" })}</span>${format(work.scene?.title || work.name)}</a></li>`;
 
-function story(work) {
+/** 選ぶと開く1件 */
+function panel(work) {
+  const title = work.scene?.title;
+  const [main] = list(work.links);
   return `
-      <article class="${stageClass(work)} story k-${work.screens.style}" ${stageStyle(work)}>
+      <section class="work${isNight(work)}" id="${work.slug}" tabindex="-1" aria-labelledby="${work.slug}-h">
         <div class="wrap">
-          <div class="ask">
-            <h3 class="title">${format(work.name)}</h3>
-            <p class="voice">${format(work.summary)}</p>
+          <div class="text">
+            <h3 id="${work.slug}-h">${title ? `${format(title)} <span class="name">${format(work.name)}</span>` : format(work.name)}</h3>
+            <p class="sum">${format(work.summary)}</p>${work.topText ? `
+            <p>${format(work.topText)}</p>` : ""}
+            <dl class="facts">${rows([["担当", work.role], ["実装", work.build], ["技術", work.tech], ["これから", work.future]])}
+            </dl>
+            <p class="links">${main ? link(work, main.url, main.label) : ""}${link(work, `works/${work.slug}.html`, "詳しく見る")}</p>${work.topNote ? `
+            <p class="small">${format(work.topNote)}</p>` : ""}
           </div>
-          ${screens(work.screens, true)}
-          <div class="answer">
-            <p>${format(work.reason)}</p>${work.tag ? `
-            <p class="tag">${format(work.tag)}</p>` : ""}
-            <a class="btn" href="works/${work.slug}.html"><span class="vh">${plain(work.name)}を</span>詳しく見る${ARROW}</a>${work.credit ? `
-            <p class="small">${format(work.credit)}</p>` : ""}
-          </div>
+          <div class="screens">${work.screens.map((image) => `<div class="shot${isWide(image) ? " wide" : ""}">${img(image)}</div>`).join("")}</div>
         </div>
-      </article>`;
+      </section>`;
 }
 
-/** 冒頭の一覧の1件。画像は飾りなので alt は空 */
-const card = (work) => `
-          <li class="card">
-            <div class="${stageClass(work)} thumb" ${stageStyle(work)}>${img({ ...work.screens.images[0], alt: "" })}</div>
-            <div>
-              <p class="name"><a href="works/${work.slug}.html">${format(work.name)}</a></p>
-              <p class="small">${format(work.short)}</p>
-            </div>
-          </li>`;
+// 選んだ作品だけを出す。動かないときは全作品が縦に並び、選ぶとその場所へ移る。
+// until-found にすると、閉じている作品もページ内検索で見つかる
+const SCRIPT = `<script>
+    (() => {
+      const links = [...document.querySelectorAll(".pick a")];
+      const panels = links.map((a) => document.getElementById(a.hash.slice(1)));
+      const open = (n) => links.forEach((a, i) => {
+        if (i === n) { a.setAttribute("aria-current", "true"); panels[i].removeAttribute("hidden"); }
+        else { a.removeAttribute("aria-current"); panels[i].setAttribute("hidden", "until-found"); }
+      });
+      const fromHash = () => links.findIndex((a) => a.hash === location.hash);
+      links.forEach((a, i) => {
+        a.addEventListener("click", (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+          event.preventDefault();
+          open(i);
+          history.replaceState(null, "", a.hash);
+          panels[i].focus({ preventScroll: true });
+          // 開いた所が画面の下に隠れるときだけ、選ぶ所を上へ送る
+          if (panels[i].getBoundingClientRect().top > innerHeight * 0.6) document.querySelector(".pick").scrollIntoView();
+        });
+        panels[i].addEventListener("beforematch", () => open(i));
+      });
+      addEventListener("hashchange", () => { if (fromHash() >= 0) open(fromHash()); });
+      open(Math.max(0, fromHash()));
+    })();
+  </script>`;
 
-function renderIndex(site, works) {
-  const big = works.filter((w) => w.featured);
+function renderIndex(site, works, arts) {
   const award = (item) => {
     const work = works.find((w) => w.slug === item.work);
     return `
           <div><dt>${format(item.result)}</dt><dd>${format(item.event)}<span class="n">（${format(item.scale)}）</span><br>${format(item.role)}${work ? `<br><a class="link" href="works/${work.slug}.html">${plain(work.name)} の詳細を見る</a>` : ""}</dd></div>`;
   };
-  const row = ({ label, value }) => `
-          <div><dt>${format(label)}</dt><dd>${format(value)}</dd></div>`;
+  const pairs = (items) => rows(items.map(({ label, value }) => [label, value]));
   const email = site.email.includes("@")
-    ? `<a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a>`
+    ? `<a class="link" href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a>`
     : escapeHtml(site.email);
 
   const body = `    <div class="wrap hero">
-      <h1 class="display">${format(site.headline)}</h1>
-      <p class="title">${format(site.name)}</p>
-      <p>${format(site.affiliation)}<br>志望 ${format(site.job)}</p>
-      <p><a class="link" href="#awards"><span>${format(site.proof)}</span></a></p>
+      <p class="small"><span class="n">${format(site.affiliation)}</span> <span class="n">志望 ${format(site.job)}</span></p>
+      <h1>${format(site.headline)}</h1>
+      <p class="intro">${format(site.intro)}</p>
     </div>
 
     <section id="works" aria-labelledby="works-h">
-      <div class="wrap list">
-        <h2 class="title" id="works-h">作品</h2>
-        <ul class="cards${works.length > 3 ? " many" : ""}">${works.map(card).join("")}
-        </ul>
-      </div>
-${big.map(story).join("\n")}
+      <h2 class="vh" id="works-h">作品</h2>
+      <ul class="wrap pick${works.length > 3 ? " many" : ""}">${works.map((work) => choice(work, arts.get(work.slug))).join("")}
+      </ul>${works.some((w) => w.scene?.art && w.scene.provisional) ? `
+      <p class="wrap small mark">絵は仮のものです。</p>` : ""}
+${works.map(panel).join("\n")}
     </section>
+    ${SCRIPT}
 
-    <section class="wrap sec rows" id="awards" aria-labelledby="awards-h">
-      <h2 class="voice" id="awards-h">${format(site.awards.title)}</h2>
-      <dl class="steps">${site.awards.items.map(award).join("")}${site.activities.map(row).join("")}
-      </dl>
-    </section>
-
-    <section class="wrap sec rows" id="skills" aria-labelledby="skills-h">
-      <h2 class="voice" id="skills-h">${format(site.skills.title)}</h2>
-      <div>
-        <dl class="steps">${site.skills.groups.filter(({ value }) => isText(value)).map(row).join("")}
+    <div class="wrap about">
+      <section aria-labelledby="about-h">
+        <h2 id="about-h">自分について</h2>
+        <p>${format(site.about)}</p>
+      </section>
+      <section id="awards" aria-labelledby="awards-h">
+        <h2 id="awards-h">${format(site.awards.title)}</h2>
+        <dl>${site.awards.items.map(award).join("")}${pairs(site.activities)}
         </dl>
-        <p class="small">${format(site.skills.note)}</p>
-      </div>
-    </section>
-
-    <section class="wrap sec about" id="about" aria-labelledby="about-h">
-      <div>
-        <h2 class="voice" id="about-h">自分について</h2>
-        <p class="lead">${format(site.about)}</p>
-      </div>
-      <div>
-        <h3 class="title">${format(site.making.title)}</h3>
-        <dl class="steps">${site.making.steps.map(row).join("")}
-        </dl>
-        <p class="small">${format(site.making.note)}</p>
-      </div>
-    </section>
-
-    <section class="contact" id="contact" aria-labelledby="contact-h">
-      <div class="wrap">
-        <h2 class="title" id="contact-h">連絡先</h2>
-        <p class="voice">${email}</p>
-        <a class="btn" href="${escapeHtml(site.github)}">GitHubを見る${ARROW}</a>
-      </div>
-    </section>`;
+      </section>
+      <section id="skills" aria-labelledby="skills-h">
+        <h2 id="skills-h">${format(site.skills.title)}</h2>
+        <div>
+          <dl>${pairs(site.skills.groups)}
+          </dl>
+          <p class="small">${format(site.skills.note)}</p>
+        </div>
+      </section>
+      <section id="contact" aria-labelledby="contact-h">
+        <h2 id="contact-h">連絡先</h2>
+        <p class="links"><span>${email}</span><a class="link" href="${escapeHtml(site.github)}">GitHub</a></p>
+      </section>
+    </div>`;
   return page({ site, title: `${site.name}｜ポートフォリオ`, description: `${site.affiliation}、${site.name}のポートフォリオ。${site.description}`, base: "", body });
 }
 
 // ---- 作品のページ ----
 
 function renderWork(site, work, next, record) {
-  const name = plain(work.name);
-  const isWide = (image) => image.width > image.height;
-  // 横長1枚と縦長1枚なら、同じ高さで横に並べる
-  const duo = work.detailScreens.length === 2 && isWide(work.detailScreens[0]) && !isWide(work.detailScreens[1]);
   const figure = (image) => `
-          <figure${isWide(image) ? ' class="wide"' : ""}>${shot(image, "../")}${image.caption ? `<figcaption>${format(image.caption)}</figcaption>` : ""}</figure>`;
+          <figure class="shot${isWide(image) ? " wide" : ""}">${img(image, "../")}${image.caption ? `<figcaption>${format(image.caption)}</figcaption>` : ""}</figure>`;
 
   const facts = [
     ["担当", work.role],
+    ["実装", work.build],
     ["チーム", work.team],
-    ["時期", record ? formatPeriod(record.firstCommit, record.lastCommit) : work.period],
     ["技術", work.tech],
-  ].filter(([, value]) => value);
-  const fact = ([label, value]) => `
-        <div><dt>${label}</dt><dd>${format(value)}</dd></div>`;
+    ["時期", record ? formatPeriod(record.firstCommit, record.lastCommit) : work.period],
+    ["記録", record ? `${Number(record.commits)}回|（変更を記録したコミットの数）` : ""],
+    ["これから", work.future],
+  ];
 
   const section = ({ title, items }, i) => `
       <section>
-        <h2 class="title">${format(title)}</h2>
+        <h2>${format(title)}</h2>
         <div>${items.map(({ heading, text, image }) => `${heading ? `
           <h3>${format(heading)}</h3>` : ""}
           <p>${format(text)}</p>${image ? `
-          <figure class="cutout">${shot(image, "../", true)}${image.caption ? `<figcaption>${format(image.caption)}</figcaption>` : ""}</figure>` : ""}`).join("")}${i === 0 && work.origin ? `
+          <figure class="cutout">${img(image, "../", true)}${image.caption ? `<figcaption>${format(image.caption)}</figcaption>` : ""}</figure>` : ""}`).join("")}${i === 0 && work.origin ? `
           <p>${format(work.origin)}</p>` : ""}
         </div>
       </section>`;
 
-  const links = list(work.links);
-  const body = `    <div class="${stageClass(work)}" ${stageStyle(work)}>
-      <div class="wrap top">
-        <a class="back" href="../index.html#works">作品一覧へ戻る</a>
-        <h1 class="display">${format(work.name)}</h1>
-        <p class="title">${format(work.summary)}</p>
-        <div class="strip${duo ? " duo" : ""}">${work.detailScreens.map(figure).join("")}
+  const body = `    <div class="top${isNight(work)}">
+      <div class="wrap">
+        <a class="link small" href="../index.html#${work.slug}">作品一覧へ戻る</a>
+        <h1>${format(work.name)}</h1>
+        <p class="sum">${format(work.summary)}</p>
+        <div class="strip">${work.detailScreens.map(figure).join("")}
         </div>
       </div>
     </div>
 
-    <div class="wrap">
-      <dl class="facts">${facts.map(fact).join("")}${record ? `
-        <div class="few"><dt>コミット数（変更を記録した回数）</dt><dd>${Number(record.commits)}</dd></div>` : ""}
-      </dl>${links.length || work.note ? `
-      <div class="try">${links.map(({ label, url, quiet }, i) => `
-        <a class="btn${i || quiet ? " sub" : ""}" href="${escapeHtml(url)}">${format(label)}${ARROW}</a>`).join("")}${work.note ? `
-        <p class="small">${format(work.note)}</p>` : ""}
-      </div>` : ""}
-    </div>
-
-    <div class="wrap read">${work.origin ? "" : `
+    <div class="wrap about">
+      <section>
+        <h2>概要</h2>
+        <div>
+          <dl class="facts">${rows(facts)}
+          </dl>${list(work.links).length ? `
+          <p class="links">${work.links.map(({ label, url }) => `<a class="link" href="${escapeHtml(url)}">${format(label)}</a>`).join("")}</p>` : ""}${work.note ? `
+          <p class="small">${format(work.note)}</p>` : ""}
+        </div>
+      </section>${work.origin ? "" : `
       <!-- 記入欄【きっかけ】: 作ろうと思った自分の体験を、${work.file} の "origin" に1〜2文で書くと、最初の文のあとに出ます -->`}${work.sections.map(section).join("")}${work.more ? `
       <details>
         <summary>もっと詳しく：${format(work.more.title)}</summary>
         <p>${format(work.more.text)}</p>
       </details>` : ""}
     </div>
-${next ? `
-    <aside class="${stageClass(next)} next" ${stageStyle(next)} aria-label="次の作品">
-      <div class="wrap">
-        <p>次の作品</p>
-        <p class="voice">${format(next.summary)}</p>
-        <a class="btn" href="${next.slug}.html">${plain(next.name)} を見る${ARROW}</a>
-      </div>
-    </aside>` : ""}
-    <div class="wrap home"><a class="back" href="../index.html">トップへ戻る</a></div>`;
+
+    <nav class="wrap links end" aria-label="ほかの作品">${next ? `
+      <a class="link" href="${next.slug}.html">次の作品：${plain(next.name)}</a>` : ""}
+      <a class="link" href="../index.html#${work.slug}">作品一覧へ戻る</a>
+    </nav>`;
   return page({ site, title: `${work.name.replaceAll("|", "")}｜${site.name}`, description: `${work.name}。${work.summary}`.replace(/[|\n]/g, ""), base: "../", body });
 }
 
@@ -481,7 +428,12 @@ export async function build({ root = ROOT, check = false, log = console } = {}) 
   const records = saved ? (await readJson(root, "data/github.json")).projects ?? {} : {};
 
   const works = all.filter((w) => !w.draft);
-  const pages = new Map([["index.html", renderIndex(site, works)]]);
+  // SVGの絵はページに直接入れて、明るい画面と暗い画面で色を変える。ほかの形式は画像として出す
+  const arts = new Map(await Promise.all(works.filter((w) => w.scene?.art).map(async ({ slug, scene: { art } }) =>
+    [slug, art.endsWith(".svg")
+      ? (await readFile(path.join(root, art), "utf8")).replace(/<!--[\s\S]*?-->|<\?xml[\s\S]*?\?>/g, "").trim().replace("<svg", '<svg aria-hidden="true" focusable="false"')
+      : `<img src="${escapeHtml(art)}" alt="">`])));
+  const pages = new Map([["index.html", renderIndex(site, works, arts)]]);
   works.forEach((work, i) => {
     const next = works.length > 1 ? works[(i + 1) % works.length] : null;
     pages.set(`works/${work.slug}.html`, renderWork(site, work, next, work.repo ? records[work.slug] : null));
