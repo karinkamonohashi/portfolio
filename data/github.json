@@ -5,49 +5,13 @@
       "commitsTotal": 98,
       "commits": 97,
       "firstCommit": "2026-11-28",
-      "lastCommit": "2026-12-28",
-      "languages": [
-        {
-          "name": "TypeScript",
-          "percent": 78.8
-        },
-        {
-          "name": "PLpgSQL",
-          "percent": 20
-        },
-        {
-          "name": "CSS",
-          "percent": 1.1
-        },
-        {
-          "name": "その他",
-          "percent": 0.2
-        }
-      ]
+      "lastCommit": "2026-12-28"
     },
     "todooo": {
-      "commitsTotal": 369,
-      "commits": 295,
+      "commitsTotal": 391,
+      "commits": 306,
       "firstCommit": "2026-11-06",
-      "lastCommit": "2026-12-29",
-      "languages": [
-        {
-          "name": "JavaScript",
-          "percent": 50
-        },
-        {
-          "name": "CSS",
-          "percent": 23
-        },
-        {
-          "name": "HTML",
-          "percent": 18.6
-        },
-        {
-          "name": "Python",
-          "percent": 8.4
-        }
-      ]
+      "lastCommit": "2026-12-29"
     }
   }
 }

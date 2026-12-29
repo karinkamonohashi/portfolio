@@ -1,0 +1,43 @@
+{
+  "name": "【名前】",
+  "affiliation": "中央大学 国際情報学部 2年",
+  "job": "【志望職種】",
+  "email": "【メールアドレス】",
+  "github": "https://github.com/karinkamonohashi",
+  "headline": "使う人の|「困った」|から、|Webアプリを|作っています。",
+  "proof": "インターンシップで最優秀賞、|ハッカソンで決勝進出|（どちらもチーム）",
+  "description": "使う人の「困った」から作ったWebアプリを紹介します。",
+  "awards": {
+    "title": "チームで残した実績",
+    "items": [
+      {
+        "result": "最優秀賞",
+        "scale": "約12チーム中",
+        "event": "リクナビのインターンシップ、2025年",
+        "role": "企画と発表を担当"
+      },
+      {
+        "result": "決勝進出",
+        "scale": "決勝は9チーム",
+        "event": "DevFest GDGoC Japan| Hackathon 2026、|2026年11月",
+        "role": "使いやすさの検証とプレゼンを担当",
+        "work": "intentrip"
+      }
+    ]
+  },
+  "activities": [
+    { "label": "留学2回", "value": "フィリピン、韓国" },
+    { "label": "TOEIC", "value": "835点" },
+    { "label": "個別指導", "value": "講師" }
+  ],
+  "about": "小学生のころから絵を描いていて、画面のデザインも自分で考えます。知らない環境に自分から入っていくことを、続けてきました。",
+  "making": {
+    "title": "作品の作り方",
+    "steps": [
+      { "label": "決める", "value": "何を作るかは、自分で。" },
+      { "label": "作る", "value": "実装は、Claude Code（AI）と。" },
+      { "label": "確かめる", "value": "最後は、スマホの実機で。" }
+    ],
+    "note": "iTLフリマと冒険日誌 Todooo の作り方です。"
+  }
+}

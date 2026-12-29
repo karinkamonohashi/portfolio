@@ -1,0 +1,66 @@
+{
+  "order": 2,
+  "featured": true,
+  "draft": false,
+  "name": "冒険日誌 Todooo",
+  "trouble": "Todoを開くと、\n追われている|気がする。",
+  "summary": "できなかった日も責めない|Todoアプリ。",
+  "short": "責めないTodoアプリ",
+  "tag": "ログインなしで試せる",
+  "credit": "絵は外部の素材（Tiny Swords）です。",
+  "color": { "light": "#47aba9" },
+  "screens": {
+    "style": "blend",
+    "images": [
+      { "src": "images/todooo-home-pc.webp", "width": 1440, "height": 900, "alt": "冒険日誌 Todooo の画面。左に「皿洗い」などの今日やること、右にドット絵の島がある" },
+      { "src": "images/todooo-board.webp", "width": 780, "height": 1688, "alt": "冒険日誌 Todooo の画面。「皿洗い」などのやることが、掲示板に貼られている" },
+      { "src": "images/todooo-home.webp", "width": 780, "height": 1688, "alt": "同じアプリのホーム画面。ドット絵の島に、家と相棒がいる" }
+    ]
+  },
+  "detailScreens": [
+    { "src": "images/todooo-home-pc.webp", "width": 1440, "height": 900, "alt": "パソコンの画面。左に「皿洗い」などの今日やること、右に相棒が暮らすドット絵の島", "caption": "相棒が暮らす島" },
+    { "src": "images/todooo-board.webp", "width": 780, "height": 1688, "alt": "掲示板の画面。「皿洗い」と「今日の授業のレポートを終わらせる」の2枚が貼られている", "caption": "やることを貼る掲示板" }
+  ],
+  "role": "企画・仕様・判断・動作確認|（実装はAIと一緒に）",
+  "period": "2026年11〜12月",
+  "tech": "HTML、CSS、JavaScript、Cloudflare",
+  "repo": "karinkamonohashi/todooooooo",
+  "links": [
+    { "label": "ログインなしで試せるデモを開く", "url": "https://todooo.sakaida0226.workers.dev/" }
+  ],
+  "note": "コードは非公開。画面の絵は、外部の素材（Tiny Swords）を使っています。",
+  "origin": "",
+  "sections": [
+    {
+      "title": "課題",
+      "items": [
+        { "text": "Todoアプリを開くと、できなかったことが先に目に入り、追われる気持ちになりがちです。疲れている日にも開けるものを目指しました。" }
+      ]
+    },
+    {
+      "title": "工夫",
+      "items": [
+        { "heading": "レベルと経験値は、やめた", "text": "「まだ足りない」という気持ちを生むため、廃止しました。かわりに、日数で数えます。" },
+        { "heading": "追い立てないためのルールを、先に決めた", "text": "「数字は減らない」「連続記録は作らない」など、8つのルールを設計書に書きました。機能を足すときは、これに照らし合わせます。" },
+        { "heading": "AIの手紙を、そのまま出さない", "text": "週と月のふりかえりには、AIが手紙を書きます。禁止語がないかを検査し、通らなければ別のAIに切り替えます。どちらも使えないときは、用意した文を出します。",
+          "image": { "src": "images/todooo-letters.webp", "width": 564, "height": 684, "alt": "12月のカレンダーの画面。週ごとに封筒が並び、下に「11月のふりかえりが届いた」と出ている", "caption": "週と月の手紙が届く日誌|（記録は見本）" } }
+      ]
+    },
+    {
+      "title": "難しかったこと",
+      "items": [
+        { "heading": "古い記録が、新しい記録を消すおそれがあった", "text": "複数の端末で使うと起こる問題です。食い違いを見つけたら保存を止め、どちらを残すかを使う人に選んでもらう形にしました。" }
+      ]
+    },
+    {
+      "title": "結果",
+      "items": [
+        { "text": "スマホのホーム画面に追加して、アプリのように使えるWebアプリとして公開しています。" }
+      ]
+    }
+  ],
+  "more": {
+    "title": "実際に使って直したこと",
+    "text": "iPhoneのホーム画面から開くと、黒い帯が出たり、画面がちらついたりしたので直しました。やることを終えたあとの相棒のセリフが冷たく感じられたため、温かさが伝わることばに書き直しました。"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "order": 4,
+  "featured": false,
+  "draft": true,
+  "name": "作品の名前",
+  "trouble": "使う人の困りごとを、|短い一言で。",
+  "summary": "だれの何を助けるものかを、|1文で。",
+  "short": "15字くらいの説明",
+  "tag": "",
+  "credit": "",
+  "color": { "light": "#e3dcf0", "dark": "#3a3350" },
+  "screens": {
+    "style": "phone",
+    "images": [
+      { "src": "images/ファイル名.webp", "width": 780, "height": 1688, "alt": "画面に何が写っているかの説明" }
+    ]
+  },
+  "detailScreens": [
+    { "src": "images/ファイル名.webp", "width": 780, "height": 1688, "alt": "画面に何が写っているかの説明", "caption": "画面の短い説明" }
+  ],
+  "role": "自分が担当したこと",
+  "period": "2027年1月",
+  "tech": "使った技術",
+  "repo": "",
+  "links": [
+    { "label": "デモを開く", "url": "https://example.com/" }
+  ],
+  "note": "",
+  "origin": "",
+  "sections": [
+    { "title": "課題", "items": [{ "text": "困りごとを、2〜3文でくわしく。" }] },
+    { "title": "工夫", "items": [{ "heading": "見出しだけで分かる言い切り", "text": "理由を2〜3文で。" }] },
+    { "title": "難しかったこと", "items": [{ "heading": "見出しだけで分かる言い切り", "text": "どう解決したかを2〜3文で。" }] },
+    { "title": "結果", "items": [{ "text": "いまどうなっているか。" }] }
+  ]
+}
