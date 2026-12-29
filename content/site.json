@@ -4,23 +4,23 @@
   "job": "【志望職種】",
   "email": "【メールアドレス】",
   "github": "https://github.com/karinkamonohashi",
-  "headline": "使う人の|「困った」|から、|Webアプリを|作っています。",
+  "headline": "大学や毎日の生活で|使うWebアプリを|作っています。",
   "proof": "インターンシップで最優秀賞、|ハッカソンで決勝進出|（どちらもチーム）",
-  "description": "使う人の「困った」から作ったWebアプリを紹介します。",
+  "description": "大学や毎日の生活で使うWebアプリを作っています。",
   "awards": {
-    "title": "チームで残した実績",
+    "title": "実績と活動",
     "items": [
       {
         "result": "最優秀賞",
         "scale": "約12チーム中",
         "event": "リクナビのインターンシップ、2025年",
-        "role": "企画と発表を担当"
+        "role": "チームで参加し、|企画と発表を担当"
       },
       {
         "result": "決勝進出",
         "scale": "決勝は9チーム",
         "event": "DevFest GDGoC Japan| Hackathon 2026、|2026年11月",
-        "role": "使いやすさの検証とプレゼンを担当",
+        "role": "4人チームで、|使いやすさの検証と|プレゼンを担当",
         "work": "intentrip"
       }
     ]
@@ -30,13 +30,26 @@
     { "label": "TOEIC", "value": "835点" },
     { "label": "個別指導", "value": "講師" }
   ],
-  "about": "小学生のころから絵を描いていて、画面のデザインも自分で考えます。知らない環境に自分から入っていくことを、続けてきました。",
+  "skills": {
+    "title": "技術",
+    "groups": [
+      { "label": "自分で書ける", "value": "HTML、|CSS、|Python" },
+      { "label": "授業で学んだ", "value": "Ruby、|C" },
+      { "label": "画面", "value": "JavaScript、|TypeScript、|React、|Next.js、|Tailwind CSS" },
+      { "label": "データと処理", "value": "Supabase、|Cloudflare Workers" },
+      { "label": "公開と管理", "value": "Vercel、|Git、|GitHub" },
+      { "label": "AIツール", "value": "Claude Code" },
+      { "label": "勉強中", "value": "" }
+    ],
+    "note": "「画面」から「公開と管理」までは、|iTLフリマと冒険日誌 Todooo で、|Claude Code（AI）と一緒に|使った技術です。"
+  },
+  "about": "プログラミングは、書いたコードが思ったとおりに動くことと、デザインも含めて自分で形にできるところが好きです。小学生のころから絵を描いていて、画面のデザインも自分で考えています。",
   "making": {
     "title": "作品の作り方",
     "steps": [
-      { "label": "決める", "value": "何を作るかは、自分で。" },
-      { "label": "作る", "value": "実装は、Claude Code（AI）と。" },
-      { "label": "確かめる", "value": "最後は、スマホの実機で。" }
+      { "label": "企画", "value": "作るものと機能は、自分で決めています。" },
+      { "label": "実装", "value": "Claude Code（AI）と一緒に進めています。" },
+      { "label": "確認", "value": "スマホの実機で動かして確かめています。" }
     ],
     "note": "iTLフリマと冒険日誌 Todooo の作り方です。"
   }

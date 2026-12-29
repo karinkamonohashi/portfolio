@@ -5,9 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>iTLフリマ｜【名前】</title>
-  <meta name="description" content="iTLフリマ。授業名で探せる、学生どうしの教科書フリマ。">
+  <meta name="description" content="iTLフリマ。教科書を授業名から探せるフリマアプリ">
   <meta property="og:title" content="iTLフリマ｜【名前】">
-  <meta property="og:description" content="iTLフリマ。授業名で探せる、学生どうしの教科書フリマ。">
+  <meta property="og:description" content="iTLフリマ。教科書を授業名から探せるフリマアプリ">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
 </head>
@@ -32,7 +32,7 @@
       <div class="wrap top">
         <a class="back" href="../index.html#works">作品一覧へ戻る</a>
         <h1 class="display">iTLフリマ</h1>
-        <p class="title"><span class="n">授業名で探せる、</span><span class="n">学生どうしの教科書フリマ。</span></p>
+        <p class="title"><span class="n">教科書を授業名から</span><span class="n">探せるフリマアプリ</span></p>
         <div class="strip">
           <figure><div class="shot"><img src="../images/itl-furima-home.webp" width="780" height="1688" alt="ホーム画面。検索欄の下に、教科書の出品が3列で並ぶ"></div><figcaption>授業名で探す</figcaption></figure>
           <figure><div class="shot"><img src="../images/itl-furima-listing.webp" width="780" height="1688" alt="出品の画面。「情報システム論」の教科書の表紙と、1,200円の値段"></div><figcaption><span class="n">「欲しい！」</span><span class="n">を送る</span></figcaption></figure>
@@ -43,61 +43,60 @@
 
     <div class="wrap">
       <dl class="facts">
-        <div><dt>担当</dt><dd><span class="n">企画・仕様・判断・動作確認</span><span class="n">（実装はAIと一緒に）</span></dd></div>
+        <div><dt>担当</dt><dd><span class="n">企画、仕様の決定、動作確認</span><span class="n">（実装はAIと一緒に進めました）</span></dd></div>
         <div><dt>時期</dt><dd>2026年11月28日〜12月28日</dd></div>
         <div><dt>技術</dt><dd>Next.js、TypeScript、Supabase</dd></div>
         <div class="few"><dt>コミット数（変更を記録した回数）</dt><dd>97</dd></div>
       </dl>
       <div class="try">
         <a class="btn sub" href="https://wauwaukyoukasho.vercel.app/">デモを開く<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-        <p class="small">中を見るには大学のGoogleログインが必要です。コードは非公開。画面の出品と人は見本です。</p>
+        <p class="small">利用には大学のGoogleアカウントが必要です。コードは公開していません。画面の出品と人物は見本です。</p>
       </div>
     </div>
 
     <div class="wrap read">
       <!-- 記入欄【きっかけ】: 作ろうと思った自分の体験を、content/works/furima.json の "origin" に1〜2文で書くと、最初の文のあとに出ます -->
       <section>
-        <h2 class="title">課題</h2>
+        <h2 class="title">作った理由</h2>
         <div>
-          <p class="title said"><span class="n">教科書、授業名で</span><span class="n">探せたらいいのに。</span></p>
-          <p>教科書は授業ごとに決まっています。でも一般のフリマアプリでは、授業名から探せず、送料もかかります。同じ学部の学生どうしなら、学内で手渡しできます。</p>
+          <p>大学の教科書は授業ごとに決まっていますが、一般のフリマアプリでは授業名から探せず、送料もかかります。同じ学部の学生どうしなら学内で手渡しできると考え、学部内で使うフリマアプリを作りました。</p>
         </div>
       </section>
       <section>
-        <h2 class="title">工夫</h2>
+        <h2 class="title">工夫した点</h2>
         <div>
-          <h3>探すときに使わない項目は、なくした</h3>
-          <p>はじめは著者とISBN（本の識別番号）の入力欄を考えていました。でも、シラバスにISBNはほとんど載っていません。授業名の検索を中心にし、入力欄をなくしました。</p>
-          <h3>お金のやりとりは、扱わない</h3>
-          <p>手数料や返金のトラブルを運営が抱えないよう、アプリの中では決済をしません。</p>
-          <figure class="cutout"><div class="shot"><img src="../images/itl-furima-payment.webp" width="748" height="292" loading="lazy" alt="やりとりの画面の一部。「受け取って支払いました」のボタンと、「支払い：PayPay」の表示"></div><figcaption>支払いは、アプリの外で</figcaption></figure>
-          <h3>通知は、開くまで1通</h3>
-          <p>チャットに新着があっても、開くまで通知を重ねません。1日たったあとに新着があれば、もう一度送ります。</p>
+          <h3>出品の入力項目を減らした</h3>
+          <p>当初は著者とISBN（本の識別番号）の入力欄も考えていました。しかし、シラバスにはISBNがほとんど載っていなかったため、この2つをなくし、授業名での検索を中心にしました。</p>
+          <h3>アプリ内では決済をしない</h3>
+          <p>手数料や返金のトラブルを運営側が抱えないように、支払いはアプリの外で行う形にしました。</p>
+          <figure class="cutout"><div class="shot"><img src="../images/itl-furima-payment.webp" width="748" height="292" loading="lazy" alt="やりとりの画面の一部。「受け取って支払いました」のボタンと、「支払い：PayPay」の表示"></div><figcaption>受け取りと支払いを確認する画面</figcaption></figure>
+          <h3>通知を送りすぎない</h3>
+          <p>チャットの通知は、相手が開くまで1通だけ送ります。1日たったあとに新しいメッセージが届いた場合は、もう一度送ります。</p>
         </div>
       </section>
       <section>
-        <h2 class="title">難しかったこと</h2>
+        <h2 class="title">苦労した点</h2>
         <div>
-          <h3>ボタンを隠すだけでは、守れなかった</h3>
-          <p>取引中の出品を消すと、相手のチャットまで消えました。承認後に値段を変えることもできました。画面を通さない操作は止まらないため、データを保管する側（データベース）で禁止しました。</p>
+          <h3>取引中のデータを守る仕組み</h3>
+          <p>取引中の出品を削除すると、相手のチャットまで消えてしまう問題がありました。承認後に値段を変えられる問題もありました。画面のボタンを隠すだけでは、画面を通さない操作を防げません。そのため、データを保管するデータベース側で禁止しました。</p>
         </div>
       </section>
       <section>
-        <h2 class="title">結果</h2>
+        <h2 class="title">現在の状態</h2>
         <div>
-          <p>学生による非公式の試作版として公開しています。出品を変えられるのは本人だけ、取引とチャットを見られるのは当事者だけです。日本語と英語で使えます。</p>
+          <p>学生による非公式の試作版として公開しています。出品を編集できるのは本人だけで、取引とチャットは当事者だけが見られます。日本語と英語に対応しています。</p>
         </div>
       </section>
       <details>
-        <summary>もっと詳しく：同じ本に希望者が重なったとき</summary>
-        <p>1冊に希望者が複数いると、承認が重なるおそれがあります。そこで、承認はデータベースの中で1件ずつ順番に処理し、ほかの希望者は自動で断る形にしました。</p>
+        <summary>もっと詳しく：希望者が重なったときの処理</summary>
+        <p>1冊に複数の希望者がいると、承認が重なるおそれがあります。承認はデータベースの中で1件ずつ順番に処理し、ほかの希望者には自動で断りを入れる形にしました。</p>
       </details>
     </div>
 
     <aside class="stage blend next" style="--light: #47aba9; --dark: #47aba9" aria-label="次の作品">
       <div class="wrap">
         <p>次の作品</p>
-        <p class="voice">Todoを開くと、<br><span class="n">追われている</span><span class="n">気がする。</span></p>
+        <p class="voice"><span class="n">できなかった日も</span><span class="n">責めない</span><span class="n">Todoアプリ</span></p>
         <a class="btn" href="todooo.html">冒険日誌 Todooo を見る<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
       </div>
     </aside>

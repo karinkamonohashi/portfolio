@@ -114,7 +114,8 @@ export async function validate({ site, works, root }) {
   need(siteFile, site, ["name", "affiliation", "job", "email", "github", "headline", "proof", "description", "about"]);
   need(siteFile, site.awards, ["awards.title"]);
   need(siteFile, site.making, ["making.title", "making.note"]);
-  for (const key of ["awards.items", "activities", "making.steps"]) {
+  need(siteFile, site.skills, ["skills.title", "skills.note"]);
+  for (const key of ["awards.items", "activities", "skills.groups", "making.steps"]) {
     const value = key.split(".").reduce((object, part) => object?.[part], site);
     if (!Array.isArray(value)) errors.push(`${siteFile}: 「${key}」がありません。[ ] で囲んだ一覧を入れてください。`);
   }
@@ -126,11 +127,14 @@ export async function validate({ site, works, root }) {
   }
   for (const row of [...list(site.activities), ...list(site.making?.steps)]) need(siteFile, row, ["label", "value"]);
 
+  // 技術の value は空でもよい(その行は画面に出ない)
+  for (const row of list(site.skills?.groups)) need(siteFile, row, ["label"]);
+
   const seenSlug = new Map();
   const seenOrder = new Map();
   for (const work of works) {
     const { file, slug } = work;
-    need(file, work, ["name", "trouble", "summary", "short", "role", "tech"]);
+    need(file, work, ["name", "summary", "reason", "short", "role", "tech"]);
 
     if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) {
       errors.push(`${file}: ファイル名は、半角の小文字・数字・ハイフンだけにしてください(ページのURLになります)。`);
@@ -298,11 +302,11 @@ function story(work) {
         <div class="wrap">
           <div class="ask">
             <h3 class="title">${format(work.name)}</h3>
-            <p class="voice">${format(work.trouble)}</p>
+            <p class="voice">${format(work.summary)}</p>
           </div>
           ${screens(work.screens, true)}
           <div class="answer">
-            <p>${format(work.summary)}</p>${work.tag ? `
+            <p>${format(work.reason)}</p>${work.tag ? `
             <p class="tag">${format(work.tag)}</p>` : ""}
             <a class="btn" href="works/${work.slug}.html"><span class="vh">${plain(work.name)}を</span>詳しく見る${ARROW}</a>${work.credit ? `
             <p class="small">${format(work.credit)}</p>` : ""}
@@ -323,16 +327,10 @@ const card = (work) => `
 
 function renderIndex(site, works) {
   const big = works.filter((w) => w.featured);
-  const award = (item, i) => {
+  const award = (item) => {
     const work = works.find((w) => w.slug === item.work);
     return `
-        <div class="win${i === 0 ? " first" : ""}">
-          <h3 class="display">${format(item.result)}</h3>
-          <p class="title">${format(item.scale)}</p>
-          <p class="role">${format(item.event)}</p>
-          <p><b>${format(item.role)}</b></p>${work ? `
-          <p><a class="link" href="works/${work.slug}.html">作った ${plain(work.name)} を見る</a></p>` : ""}
-        </div>`;
+          <div><dt>${format(item.result)}</dt><dd>${format(item.event)}<span class="n">（${format(item.scale)}）</span><br>${format(item.role)}${work ? `<br><a class="link" href="works/${work.slug}.html">${plain(work.name)} の詳細を見る</a>` : ""}</dd></div>`;
   };
   const row = ({ label, value }) => `
           <div><dt>${format(label)}</dt><dd>${format(value)}</dd></div>`;
@@ -356,12 +354,19 @@ function renderIndex(site, works) {
 ${big.map(story).join("\n")}
     </section>
 
-    <section id="awards" aria-labelledby="awards-h">
-      <h2 class="wrap title" id="awards-h">${format(site.awards.title)}</h2>
-      <div class="wins">${site.awards.items.map(award).join("")}
-      </div>
-      <dl class="wrap extra">${site.activities.map(row).join("")}
+    <section class="wrap sec rows" id="awards" aria-labelledby="awards-h">
+      <h2 class="voice" id="awards-h">${format(site.awards.title)}</h2>
+      <dl class="steps">${site.awards.items.map(award).join("")}${site.activities.map(row).join("")}
       </dl>
+    </section>
+
+    <section class="wrap sec rows" id="skills" aria-labelledby="skills-h">
+      <h2 class="voice" id="skills-h">${format(site.skills.title)}</h2>
+      <div>
+        <dl class="steps">${site.skills.groups.filter(({ value }) => isText(value)).map(row).join("")}
+        </dl>
+        <p class="small">${format(site.skills.note)}</p>
+      </div>
     </section>
 
     <section class="wrap sec about" id="about" aria-labelledby="about-h">
@@ -409,8 +414,7 @@ function renderWork(site, work, next, record) {
   const section = ({ title, items }, i) => `
       <section>
         <h2 class="title">${format(title)}</h2>
-        <div>${i === 0 ? `
-          <p class="title said">${format(work.trouble)}</p>` : ""}${items.map(({ heading, text, image }) => `${heading ? `
+        <div>${items.map(({ heading, text, image }) => `${heading ? `
           <h3>${format(heading)}</h3>` : ""}
           <p>${format(text)}</p>${image ? `
           <figure class="cutout">${shot(image, "../", true)}${image.caption ? `<figcaption>${format(image.caption)}</figcaption>` : ""}</figure>` : ""}`).join("")}${i === 0 && work.origin ? `
@@ -450,7 +454,7 @@ ${next ? `
     <aside class="${stageClass(next)} next" ${stageStyle(next)} aria-label="次の作品">
       <div class="wrap">
         <p>次の作品</p>
-        <p class="voice">${format(next.trouble)}</p>
+        <p class="voice">${format(next.summary)}</p>
         <a class="btn" href="${next.slug}.html">${plain(next.name)} を見る${ARROW}</a>
       </div>
     </aside>` : ""}

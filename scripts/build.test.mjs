@@ -7,7 +7,7 @@ import { INK, ROOT, UserError, build, contrast, format, formatPeriod, plain } fr
 
 const image = { src: "images/a.webp", width: 780, height: 1688, alt: "画面" };
 const work = (over = {}) => ({
-  order: 1, featured: true, name: "作品", trouble: "困った", summary: "助ける。", short: "短い説明",
+  order: 1, featured: true, name: "作品", summary: "助けるアプリ", reason: "困ったため作りました。", short: "短い説明",
   color: { light: "#f7d984", dark: "#45391a" },
   screens: { style: "phone", images: [image] }, detailScreens: [image],
   role: "全部", period: "2026年1月", tech: "HTML",
@@ -17,6 +17,7 @@ const site = {
   name: "名前", affiliation: "所属", job: "職種", email: "【メール】", github: "https://example.com",
   headline: "見出し", proof: "実績", description: "説明", about: "自分",
   awards: { title: "実績", items: [] }, activities: [], making: { title: "作り方", steps: [], note: "注" },
+  skills: { title: "技術", groups: [], note: "注" },
 };
 
 /** 一時フォルダに content/ を作る。works は { slug: 上書き } */
@@ -43,6 +44,15 @@ test("記法: 折り返し、改行、強調だけをHTMLにし、ほかはエ�
   assert.equal(format("a| b"), '<span class="n">a</span> <span class="n">b</span>');
   assert.equal(format('<img src=x>&"'), "&lt;img src=x&gt;&amp;&quot;");
   assert.equal(plain("a|**b**\n<c>"), "ab&lt;c&gt;");
+});
+
+test("技術: 値が空の行は出さない", async (t) => {
+  const groups = [{ label: "書ける行", value: "" }, { label: "勉強中の行", value: "Python" }];
+  const { run, read } = await setup(t, { a: {} }, { skills: { title: "技術", groups, note: "注" } });
+  assert.equal(await run(), 0);
+  const html = await read("index.html");
+  assert.match(html, /<dt>勉強中の行<\/dt><dd>Python<\/dd>/);
+  assert.doesNotMatch(html, /書ける行/);
 });
 
 test("期間の表記", () => {

@@ -5,9 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>冒険日誌 Todooo｜【名前】</title>
-  <meta name="description" content="冒険日誌 Todooo。できなかった日も責めないTodoアプリ。">
+  <meta name="description" content="冒険日誌 Todooo。できなかった日も責めないTodoアプリ">
   <meta property="og:title" content="冒険日誌 Todooo｜【名前】">
-  <meta property="og:description" content="冒険日誌 Todooo。できなかった日も責めないTodoアプリ。">
+  <meta property="og:description" content="冒険日誌 Todooo。できなかった日も責めないTodoアプリ">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
 </head>
@@ -32,7 +32,7 @@
       <div class="wrap top">
         <a class="back" href="../index.html#works">作品一覧へ戻る</a>
         <h1 class="display">冒険日誌 Todooo</h1>
-        <p class="title"><span class="n">できなかった日も責めない</span><span class="n">Todoアプリ。</span></p>
+        <p class="title"><span class="n">できなかった日も</span><span class="n">責めない</span><span class="n">Todoアプリ</span></p>
         <div class="strip duo">
           <figure class="wide"><div class="shot"><img src="../images/todooo-home-pc.webp" width="1440" height="900" alt="パソコンの画面。左に「皿洗い」などの今日やること、右に相棒が暮らすドット絵の島"></div><figcaption>相棒が暮らす島</figcaption></figure>
           <figure><div class="shot"><img src="../images/todooo-board.webp" width="780" height="1688" alt="掲示板の画面。「皿洗い」と「今日の授業のレポートを終わらせる」の2枚が貼られている"></div><figcaption>やることを貼る掲示板</figcaption></figure>
@@ -42,61 +42,60 @@
 
     <div class="wrap">
       <dl class="facts">
-        <div><dt>担当</dt><dd><span class="n">企画・仕様・判断・動作確認</span><span class="n">（実装はAIと一緒に）</span></dd></div>
+        <div><dt>担当</dt><dd><span class="n">企画、仕様の決定、動作確認</span><span class="n">（実装はAIと一緒に進めました）</span></dd></div>
         <div><dt>時期</dt><dd>2026年11月6日〜12月29日</dd></div>
         <div><dt>技術</dt><dd>HTML、CSS、JavaScript、Cloudflare</dd></div>
         <div class="few"><dt>コミット数（変更を記録した回数）</dt><dd>306</dd></div>
       </dl>
       <div class="try">
         <a class="btn" href="https://todooo.sakaida0226.workers.dev/">ログインなしで試せるデモを開く<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-        <p class="small">コードは非公開。画面の絵は、外部の素材（Tiny Swords）を使っています。</p>
+        <p class="small">コードは公開していません。画面の絵には外部の素材（Tiny Swords）を使っています。</p>
       </div>
     </div>
 
     <div class="wrap read">
       <!-- 記入欄【きっかけ】: 作ろうと思った自分の体験を、content/works/todooo.json の "origin" に1〜2文で書くと、最初の文のあとに出ます -->
       <section>
-        <h2 class="title">課題</h2>
+        <h2 class="title">作った理由</h2>
         <div>
-          <p class="title said">Todoを開くと、<br><span class="n">追われている</span><span class="n">気がする。</span></p>
-          <p>Todoアプリを開くと、できなかったことが先に目に入り、追われる気持ちになりがちです。疲れている日にも開けるものを目指しました。</p>
+          <p>Todoアプリを開くと、できなかったことが先に目に入り、追われる気持ちになりがちです。疲れている日にも開けるTodoアプリを目指して作りました。</p>
         </div>
       </section>
       <section>
-        <h2 class="title">工夫</h2>
+        <h2 class="title">工夫した点</h2>
         <div>
-          <h3>レベルと経験値は、やめた</h3>
-          <p>「まだ足りない」という気持ちを生むため、廃止しました。かわりに、日数で数えます。</p>
-          <h3>追い立てないためのルールを、先に決めた</h3>
-          <p>「数字は減らない」「連続記録は作らない」など、8つのルールを設計書に書きました。機能を足すときは、これに照らし合わせます。</p>
-          <h3>AIの手紙を、そのまま出さない</h3>
-          <p>週と月のふりかえりには、AIが手紙を書きます。禁止語がないかを検査し、通らなければ別のAIに切り替えます。どちらも使えないときは、用意した文を出します。</p>
+          <h3>レベルと経験値を廃止した</h3>
+          <p>レベルや経験値は「まだ足りない」という気持ちにつながると考え、廃止しました。代わりに、日数だけを数えています。</p>
+          <h3>使う人を追い立てないルールを決めた</h3>
+          <p>「数字は減らない」「連続記録は作らない」など、8つのルールを設計書にまとめました。機能を追加するときは、このルールに合うかを確認しています。</p>
+          <h3>AIが書いた文章を検査する</h3>
+          <p>週と月のふりかえりとして、AIが書いた手紙が届きます。表示する前に禁止語が含まれていないかを検査し、通らなければ別のAIに切り替えます。どちらも使えない場合は、用意した文章を表示します。</p>
           <figure class="cutout"><div class="shot"><img src="../images/todooo-letters.webp" width="564" height="684" loading="lazy" alt="12月のカレンダーの画面。週ごとに封筒が並び、下に「11月のふりかえりが届いた」と出ている"></div><figcaption><span class="n">週と月の手紙が届く日誌</span><span class="n">（記録は見本）</span></figcaption></figure>
         </div>
       </section>
       <section>
-        <h2 class="title">難しかったこと</h2>
+        <h2 class="title">苦労した点</h2>
         <div>
-          <h3>古い記録が、新しい記録を消すおそれがあった</h3>
-          <p>複数の端末で使うと起こる問題です。食い違いを見つけたら保存を止め、どちらを残すかを使う人に選んでもらう形にしました。</p>
+          <h3>複数の端末で使うときの記録の保存</h3>
+          <p>複数の端末で使うと、古い記録が新しい記録を上書きするおそれがありました。食い違いがある場合は保存を止め、どちらを残すかを使う人が選べるようにしました。</p>
         </div>
       </section>
       <section>
-        <h2 class="title">結果</h2>
+        <h2 class="title">現在の状態</h2>
         <div>
-          <p>スマホのホーム画面に追加して、アプリのように使えるWebアプリとして公開しています。</p>
+          <p>Webアプリとして公開しています。スマホのホーム画面に追加すると、アプリのように使えます。</p>
         </div>
       </section>
       <details>
         <summary>もっと詳しく：実際に使って直したこと</summary>
-        <p>iPhoneのホーム画面から開くと、黒い帯が出たり、画面がちらついたりしたので直しました。やることを終えたあとの相棒のセリフが冷たく感じられたため、温かさが伝わることばに書き直しました。</p>
+        <p>iPhoneのホーム画面から開くと、黒い帯が出たり、画面がちらついたりする問題があり、修正しました。やることを終えたあとの相棒のセリフも冷たく感じたため、書き直しました。</p>
       </details>
     </div>
 
     <aside class="stage next" style="--light: #cfe0ea; --dark: #25404f" aria-label="次の作品">
       <div class="wrap">
         <p>次の作品</p>
-        <p class="voice">旅行に行ったら、<br><span class="n">どこも</span><span class="n">混んでいた。</span></p>
+        <p class="voice"><span class="n">混雑を避けた</span><span class="n">旅行プランを作る</span><span class="n">Webアプリ</span></p>
         <a class="btn" href="intentrip.html">IntenTrip を見る<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
       </div>
     </aside>

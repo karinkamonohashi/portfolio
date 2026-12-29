@@ -9,9 +9,6 @@
   --ink: #1b2422; /* 変えるときは scripts/build.mjs の INK も */
   --sub: #4b5754;
   --line: #d5dbd8;
-  --accent: #0f6148;
-  --on-accent: #ffffff;
-  --tint: #e4efea;
   --edge: rgb(20 30 28 / .16);
 
   --small: .9375rem;
@@ -39,7 +36,6 @@
     --ink: #f0f3f1;
     --sub: #b3beba;
     --line: #3a4441;
-    --tint: #22302c;
     --edge: rgb(255 255 255 / .18);
   }
 }
@@ -118,7 +114,7 @@ main:focus { outline: none; }
 .hero .link { line-height: 1.6; }
 .hero .link .n { text-decoration: underline; }
 
-/* トップの大きな面: 作品名 → 困りごと → 作ったもの */
+/* トップの大きな面: 作品名 → 何のアプリか → 作った理由 */
 .story { position: relative; }
 .story .wrap { display: grid; gap: 1.75rem; padding-block: 3rem; }
 .story .btn { margin-top: 1.25rem; }
@@ -199,17 +195,11 @@ main:focus { outline: none; }
   .thumb.blend { padding: 0; }
 }
 
-/* 実績 */
-#awards > .title { padding-block: var(--pad) 1.25rem; }
-.wins { display: grid; }
-.win { padding: 2.25rem var(--gutter); background: var(--tint); }
-.win.first { background: var(--accent); color: var(--on-accent); }
-.win .title { margin-top: .25rem; }
-.win .role { margin-top: .75rem; }
-.extra { display: grid; gap: .5rem; padding-top: 2rem; }
-.extra div { display: flex; gap: 1rem; }
-.extra dt { flex: 0 0 5em; color: var(--sub); }
-.extra dd { font-weight: 700; }
+/* 実績と活動、技術: 左に見出し、右に一覧 */
+.rows { padding-bottom: 0; }
+.rows .steps dt { flex-basis: 7em; }
+.rows .steps dd { flex: 1 1 14rem; }
+.rows .small { margin-top: .75rem; }
 
 /* 自分について */
 .about { display: grid; gap: 2.5rem; }
@@ -217,7 +207,7 @@ main:focus { outline: none; }
 .about .small { margin-top: .75rem; }
 .steps { margin-top: .75rem; border-top: 1px solid var(--line); }
 .steps div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .75rem; padding-block: .8rem; border-bottom: 1px solid var(--line); }
-.steps dt { flex: 0 0 4.2em; font-weight: 700; }
+.steps dt { flex: 0 0 4.2em; color: var(--sub); } /* 太字にせず、淡々と */
 
 /* 連絡先 */
 .contact { border-top: 1px solid var(--line); }
@@ -226,12 +216,8 @@ main:focus { outline: none; }
 .contact .btn { margin-top: 1.5rem; }
 
 @media (min-width: 60rem) {
-  #awards > .title { padding-bottom: 2rem; }
-  .wins { grid-template-columns: 1fr 1fr; }
-  .win { padding: 4rem; }
-  .win.first { padding-left: calc(max(0px, (100vw - 76rem) / 2) + var(--gutter)); }
-  .extra { grid-template-columns: repeat(3, 1fr); padding-top: 2.5rem; }
-  .extra dt { flex-basis: auto; }
+  .rows { display: grid; grid-template-columns: min(20rem, 28%) minmax(0, 1fr); gap: 4rem; }
+  .rows .steps { margin-top: 0; }
   .about { grid-template-columns: 1fr 1fr; gap: 4rem 8rem; }
   .contact .wrap { display: grid; grid-template-columns: 1fr auto; align-items: end; padding-block: 4.5rem; }
   .contact .title { grid-column: 1 / -1; }
@@ -293,9 +279,9 @@ details p { padding-bottom: 1.25rem; }
 /* 印刷: 背景色が刷られなくても読めるようにする */
 @media print {
   .head nav, .skip, .back, .home, .next { display: none; }
-  .win.first, .btn { color: var(--ink); background: none; }
+  .btn { color: var(--ink); background: none; }
   .btn { border: 1.5px solid var(--ink); box-shadow: none !important; }
-  .shot, .win, .answer, .read p { break-inside: avoid; }
+  .shot, .steps div, .answer, .read p { break-inside: avoid; }
   h1, h2, h3, .title { break-after: avoid; }
   .story .shot { max-width: 13rem; }
   .strip { grid-template-columns: repeat(3, 1fr); }
