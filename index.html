@@ -1,301 +1,303 @@
 <!doctype html>
+<!-- 自動生成: scripts/build.mjs が content/ から作りました。直すときは content/ のほうを直してください。 -->
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>【名前】 | Portfolio</title>
-  <meta name="claude:search" content="就活用のポートフォリオサイトの下書き。自己紹介、作品、使った技術、連絡先を1ページにまとめた白基調のシンプルなページで、作品ごとに背景・こだわり・苦労したことを開いて読める。">
-  <meta name="description" content="【名前】のポートフォリオ。Webアプリの企画・設計から公開までの作品をまとめています。">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>【名前】｜ポートフォリオ</title>
+  <meta name="description" content="中央大学 国際情報学部 2年、【名前】のポートフォリオ。授業の教科書を買うときや、疲れている日に使うアプリを作っています。">
+  <meta property="og:title" content="【名前】｜ポートフォリオ">
+  <meta property="og:description" content="中央大学 国際情報学部 2年、【名前】のポートフォリオ。授業の教科書を買うときや、疲れている日に使うアプリを作っています。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="logo" href="#top">【名前】</a>
-      <nav class="nav">
-        <a href="#about">About</a>
-        <a href="#works">Works</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="wrap head">
+    <a href="index.html">【名前】</a>
+    <nav aria-label="メニュー">
+      <ul>
+        <li><a href="#works">作品</a></li>
+        <li><a href="#awards">実績</a></li>
+        <li><a href="#skills">技術</a></li>
+        <li><a href="#contact">連絡先</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <main id="top">
-    <!-- ===== Hero ===== -->
-    <section class="hero">
-      <div class="wrap">
-        <p class="hero-eyebrow">Portfolio</p>
-        <h1 class="hero-title">【名前】</h1>
-        <p class="hero-lead">使う人の「ちょっと困った」を、<br class="sp-only">Webアプリで解決しています。</p>
-        <p class="hero-meta">【大学・学部・学年】 ／ 【志望職種】志望</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#works">作品を見る</a>
-          <a class="btn" href="https://github.com/karinkamonohashi" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== About ===== -->
-    <section id="about" class="section">
-      <div class="wrap">
-        <h2 class="section-title"><span>About</span>自己紹介</h2>
-        <div class="about">
-          <p>【自己紹介。大学で学んでいること、Web制作を始めたきっかけ、どうやって学んできたか（独学・授業・サークルなど）とその理由を2〜3文で】</p>
-          <p>
-            作るときに大事にしているのは、<strong>「使う人の負担を減らすこと」</strong>と
-            <strong>「なぜその作りにしたかを説明できること」</strong>です。
-          </p>
-        </div>
-
-        <h3 class="sub-title">作るときの進め方</h3>
-        <ol class="flow">
-          <li>
-            <b>決める</b>
-            <p>誰の何を解決するか、何を作らないかを先に決め、理由といっしょに設計書に残します。</p>
-          </li>
-          <li>
-            <b>AIと作る</b>
-            <p>実装は Claude Code と進めます。仕様を伝え、出てきたものを確かめて、採用するかを自分で判断します。</p>
-          </li>
-          <li>
-            <b>使って直す</b>
-            <p>スマホの実機でさわり、気になったところをすぐに直します。</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ===== Works ===== -->
-    <section id="works" class="section section-alt">
-      <div class="wrap">
-        <h2 class="section-title"><span>Works</span>作品</h2>
-
-        <div class="works">
-          <!-- わうわう教科書 -->
-          <article class="work">
-            <div class="work-main">
-              <div class="work-thumb thumb-art thumb-book">
-                <span class="thumb-title">わうわう教科書</span>
-                <span class="thumb-sub">学生同士の教科書マーケット</span>
-              </div>
-              <div class="work-body">
-                <p class="work-tag">個人開発 ／ 企画・設計・開発</p>
-                <h3 class="work-title">わうわう教科書</h3>
-                <p class="work-summary">
-                  同じ学部の学生同士で、教科書を譲り合ったり売り買いしたりできるWebアプリ（学生による非公式サービス）。
-                  授業名で、その授業の教科書を探せます。
-                </p>
-                <ul class="work-points">
-                  <li>お金はアプリで扱わず、受け渡しのときに支払う形に</li>
-                  <li>「欲しい」から受け渡し・お礼まで、取引の流れを設計</li>
-                  <li>チャットはリアルタイムで届き、受け渡し場所は地図のピンで決める</li>
-                </ul>
-                <ul class="stack">
-                  <li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Tailwind CSS</li><li>Vercel</li>
-                </ul>
-              </div>
-            </div>
-            <details class="work-more">
-              <summary>くわしく見る（背景・こだわり・苦労したこと）</summary>
-              <div class="more-grid">
-                <div>
-                  <h4>背景</h4>
-                  <p>
-                    教科書は授業ごとに決まっていて、学期が変わるたびに必要になります。フリマアプリでは送料がかかり、授業名からは探せません。
-                    同じ学部・同じキャンパスの学生同士なら、学内で手渡しでき、卒業する先輩から後輩へ譲ることもできます。
-                  </p>
-                  <p>【作ろうと思ったきっかけ】</p>
-                </div>
-                <div>
-                  <h4>こだわったこと</h4>
-                  <ul>
-                    <li><b>お金をアプリで扱わない。</b>決済の手数料や返金のトラブルを運営が抱えないためです。支払いは受け渡しのときにしてもらい、PayPayの送金リンクの使い方を案内しています。</li>
-                    <li><b>出品の入力を減らす。</b>最初は著者やISBNも入れる設計でしたが、学生が探すときの決め手は授業名なので、授業名を先頭にして著者とISBNの入力をなくしました。</li>
-                    <li><b>本人のデータだけ読み書きできる。</b>データベースは行ごとのアクセス制御（RLS）で守っています。</li>
-                    <li><b>運営費0円。</b>無料枠に収まるかを写真の枚数から見積もってから技術を選びました。</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4>苦労したことと解決</h4>
-                  <ul>
-                    <li><b>大学のアカウントでログインできるか分からなかった。</b>大学の設定でGoogleログインが制限されていると使えないため、最初の段階で確かめる計画にしました。1人でも取引を試せるよう、テスト用アカウントでのログインも用意しました。</li>
-                    <li><b>支払い方の見直し。</b>一度「好きな金額を払う」方式を入れましたが、見直して「決まった値段か0円」の2つにしぼりました。【見直した理由】</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4>数字で見る</h4>
-                  <ul class="nums">
-                    <li><b>約3週間</b><span>設計書から今の形まで</span></li>
-                    <li><b>49回</b><span>コミット</span></li>
-                    <li><b>2言語</b><span>日本語・英語</span></li>
-                  </ul>
-                </div>
-              </div>
-            </details>
-          </article>
-
-          <!-- 冒険日誌 Todooo -->
-          <article class="work">
-            <div class="work-main">
-              <div class="work-thumb">
-                <img src="images/todooo.webp" alt="冒険日誌 Todooo の草原の景色。巻物が落ちている" loading="lazy">
-              </div>
-              <div class="work-body">
-                <p class="work-tag">個人開発 ／ 企画・デザイン・開発</p>
-                <h3 class="work-title">冒険日誌 Todooo</h3>
-                <p class="work-summary">
-                  毎日を冒険ゲームのように感じられる、心に負担をかけないTodoアプリ。
-                  やることを「クエスト」として掲示板に貼り、島で暮らす相棒といっしょに1日を過ごします。
-                </p>
-                <ul class="work-points">
-                  <li>「数字は減らない」「連続記録は作らない」など、追い立てないための8つのルール</li>
-                  <li>相棒が、週と月のふりかえりの手紙をAIで書いてくれる</li>
-                  <li>音はすべて Web Audio API でその場で合成</li>
-                </ul>
-                <ul class="stack">
-                  <li>HTML / CSS / JavaScript</li><li>Web Audio API</li><li>Cloudflare Workers</li><li>Workers AI</li><li>PWA</li>
-                </ul>
-              </div>
-            </div>
-            <details class="work-more">
-              <summary>くわしく見る（背景・こだわり・苦労したこと）</summary>
-              <div class="more-grid">
-                <div>
-                  <h4>背景</h4>
-                  <p>
-                    普通のTodoアプリは、できなかったことが目に入って、追われる気持ちになりがちです。
-                    疲れている日や何もできない日がある人でも、開きたくなるTodoアプリを目指しました。
-                  </p>
-                  <p>【作ろうと思ったきっかけ】</p>
-                </div>
-                <div>
-                  <h4>こだわったこと</h4>
-                  <ul>
-                    <li><b>やらないことのルールを先に決めた。</b>「数字は減らない」「足りない分は見せない」「連続記録は作らない」「ガチャは作らない」など8つのルールを設計書に書き、機能を足すたびに照らし合わせています。</li>
-                    <li><b>休むことも冒険の1日。</b>押すだけでクリアできる休息クエストや、おやすみの日の表示を用意しました。</li>
-                    <li><b>動きは控えめに。</b>1画面で動くものは1〜2個までにして、見ていて落ち着く画面にしています。</li>
-                    <li><b>AIの手紙は無料枠で、キーなしで。</b>Cloudflare Workers AI を使い、相棒の口調で手紙を書きます。モデルが使えないときは次のモデルを試します。</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4>苦労したことと解決</h4>
-                  <ul>
-                    <li><b>iPhoneのホーム画面から開いたときの表示。</b>上下に黒い帯が出たり、起動画面がちらついたりしたため、何度も直しました。スマホでどの版が動いているか確かめられるよう、設定に版の番号を出しました。</li>
-                    <li><b>相棒のことば。</b>クエストをクリアしたあとの相棒のセリフが冷たく感じたので、そばにいるような温かさに書き直しました。</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4>数字で見る</h4>
-                  <ul class="nums">
-                    <li><b>約6週間</b><span>開発期間</span></li>
-                    <li><b>251回</b><span>コミット</span></li>
-                    <li><b>8つ</b><span>テーマを守るルール</span></li>
-                  </ul>
-                </div>
-              </div>
-            </details>
-          </article>
-
-          <!-- 軽音楽サークルのWebサイト -->
-          <article class="work">
-            <div class="work-main">
-              <div class="work-thumb thumb-art thumb-live">
-                <span class="thumb-title">LIVE EVENTS</span>
-                <span class="thumb-sub">軽音楽サークルのWebサイト</span>
-              </div>
-              <div class="work-body">
-                <p class="work-tag">サークルのサイト ／ デザイン・コーディング</p>
-                <h3 class="work-title">iTL軽音楽サークルのWebサイト</h3>
-                <p class="work-summary">
-                  所属する軽音楽サークルの紹介サイト。新歓ライブから追いコンライブまで、1年の活動を縦スクロールで紹介します。
-                </p>
-                <ul class="work-points">
-                  <li>ロゴが出るローディング画面と、ライブ写真のスライドショー</li>
-                  <li>スクロールに合わせて、タイムラインのカードが左右から順に現れる</li>
-                  <li>Instagram・X・YouTube への入り口をフッターにまとめた</li>
-                </ul>
-                <ul class="stack">
-                  <li>HTML</li><li>CSS</li><li>JavaScript</li>
-                </ul>
-                <div class="work-links">
-                  <a href="https://github.com/karinkamonohashi/-website" target="_blank" rel="noopener">ソースコード（GitHub）</a>
-                </div>
-              </div>
-            </div>
-            <details class="work-more">
-              <summary>くわしく見る（背景・こだわり）</summary>
-              <div class="more-grid">
-                <div>
-                  <h4>背景</h4>
-                  <p>新入生にサークルの雰囲気と1年の流れが伝わるサイトとして作りました。</p>
-                  <p>【作ることになったきっかけ・担当した範囲】</p>
-                </div>
-                <div>
-                  <h4>こだわったこと</h4>
-                  <ul>
-                    <li><b>見えた瞬間に動く。</b>Intersection Observer で、要素が2割見えたところでアニメーションを始めています。大きな文字、赤い線、説明文の順に、少しずつ遅らせて出しています。</li>
-                    <li><b>ライブらしい色と文字。</b>赤と黒の線と、大きな透かし文字「LIVE EVENTS」で、ステージの雰囲気を出しました。</li>
-                    <li><b>軽い画像。</b>写真は WebP にして、読み込みを軽くしています。</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4>数字で見る</h4>
-                  <ul class="nums">
-                    <li><b>5つ</b><span>紹介したライブ</span></li>
-                    <li><b>2026年5月</b><span>制作</span></li>
-                  </ul>
-                </div>
-              </div>
-            </details>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Skills ===== -->
-    <section id="skills" class="section">
-      <div class="wrap">
-        <h2 class="section-title"><span>Skills</span>作品で使った技術</h2>
-        <div class="scroll">
-          <table class="skill-table">
-            <thead>
-              <tr><th>技術</th><th>わうわう教科書</th><th>冒険日誌 Todooo</th><th>軽音サークルのサイト</th></tr>
-            </thead>
-            <tbody>
-              <tr><th>HTML / CSS / JavaScript</th><td>●</td><td>●</td><td>●</td></tr>
-              <tr><th>TypeScript</th><td>●</td><td></td><td></td></tr>
-              <tr><th>Next.js / React</th><td>●</td><td></td><td></td></tr>
-              <tr><th>Tailwind CSS</th><td>●</td><td></td><td></td></tr>
-              <tr><th>Supabase（データベース・ログイン・リアルタイム）</th><td>●</td><td></td><td></td></tr>
-              <tr><th>Cloudflare Workers / Workers AI</th><td></td><td>●</td><td></td></tr>
-              <tr><th>Web Audio API</th><td></td><td>●</td><td></td></tr>
-              <tr><th>PWA（ホーム画面に追加できるWebアプリ）</th><td></td><td>●</td><td></td></tr>
-              <tr><th>Git / GitHub</th><td>●</td><td>●</td><td>●</td></tr>
-              <tr><th>Claude Code（AIとの開発）</th><td>●</td><td>●</td><td></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Contact ===== -->
-    <section id="contact" class="section section-alt">
-      <div class="wrap contact">
-        <h2 class="section-title"><span>Contact</span>連絡先</h2>
-        <p>お気軽にご連絡ください。</p>
-        <p class="contact-mail">【メールアドレス】</p>
-        <div class="contact-links">
-          <a class="btn" href="https://github.com/karinkamonohashi" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>© 2026 【名前】</p>
+  <main id="main" tabindex="-1">
+    <div class="wrap hero">
+      <p class="small"><span class="n">中央大学 国際情報学部 2年</span> <span class="n">志望 【志望職種】</span></p>
+      <h1><span class="n">授業の教科書を</span><span class="n">買うときや、</span><span class="n">疲れている日に</span><span class="n">使うアプリを</span><span class="n">作っています。</span></h1>
+      <p class="intro">小学生のころから絵を描いていて、画面のデザインも自分で考えています。自分で企画した作品の実装は、Claude Code（AI）と一緒に進めています。</p>
     </div>
-  </footer>
+
+    <section id="works" aria-labelledby="works-h">
+      <h2 class="vh" id="works-h">作品</h2>
+      <ul class="wrap pick">
+        <li><a href="#furima"><span class="art"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300">
+<rect class="w" x="190" y="270" width="136" height="30" rx="4"/>
+<path d="M204 270v30M212 270v30M232 285.0h48"/>
+<rect class="t" x="200" y="246" width="120" height="24" rx="4"/>
+<path d="M214 246v24M222 246v24M242 258.0h42"/>
+<rect class="w" x="186" y="212" width="128" height="34" rx="4"/>
+<path d="M200 212v34M208 212v34M228 229.0h45"/>
+<rect class="w" x="198" y="192" width="108" height="20" rx="4"/>
+<path d="M212 192v20M220 192v20M240 202.0h38"/>
+<rect class="t" x="182" y="164" width="126" height="28" rx="4"/>
+<path d="M196 164v28M204 164v28M224 178.0h44"/>
+<rect class="w" x="196" y="138" width="112" height="26" rx="4"/>
+<path d="M210 138v26M218 138v26M238 151.0h39"/>
+<rect class="w" x="202" y="106" width="122" height="32" rx="4"/>
+<path d="M216 106v32M224 106v32M244 122.0h43"/>
+<rect class="t" x="188" y="86" width="104" height="20" rx="4"/>
+<path d="M202 86v20M210 86v20M230 96.0h36"/>
+<rect class="w" x="196" y="56" width="114" height="30" rx="4"/>
+<path d="M210 56v30M218 56v30M238 71.0h40"/>
+<rect class="w" x="204" y="32" width="96" height="24" rx="4"/>
+<path d="M218 32v24M226 32v24M246 44.0h34"/>
+<path d="M318 92q12 6 10 20"/>
+<path class="w" d="M316 122l12-10 12 10v32h-24z"/>
+<path d="M322 130l6 8 6-8M328 138v10M322 140h12"/>
+<path d="M89 262L89 297h13M107 262L107 297h13"/>
+<rect class="w" x="54" y="188" width="32" height="50" rx="11"/>
+<path d="M60 216h20"/>
+<path class="coat" d="M83 182Q98 175 113 182L122 266Q98 273 74 266Z"/>
+<path class="lo" stroke-width="15" d="M102 200Q112 224 126 206L121 186"/>
+<path class="li coat" stroke-width="9" d="M102 200Q112 224 126 206L121 186"/>
+<g transform="translate(102 160) scale(1 1) rotate(-24)">
+<circle class="w" r="22"/>
+<path class="k" d="M-21 7A22 22 0 1 1 18-13Q8-5-2-7Q-3 4-8 14Q-17 16-21 7Z"/>
+<circle class="e" cx="10" cy="1" r="2.3"/>
+<path d="M9 11q4 1 6-1"/>
+</g>
+</svg></span><span class="n">授業の教科書を</span><span class="n">買うとき</span></a></li>
+        <li><a href="#todooo"><span class="art"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300">
+<rect class="t" x="226" y="34" width="92" height="92" rx="4"/>
+<path d="M272 34v92M226 80h92"/>
+<path class="moon" d="M300 48a15 15 0 1 0 8 22a13 13 0 0 1-8-22z"/>
+<path class="w" d="M28 296V158q0-10 10-10h8q10 0 10 10v138"/>
+<rect class="w" x="56" y="238" width="282" height="26" rx="4"/>
+<path d="M328 264v32"/>
+<rect class="w" x="54" y="206" width="288" height="34" rx="12"/>
+<path class="t" d="M62 206q-4-28 14-28h44q16 0 12 28z"/>
+<path class="lo" stroke-width="19" d="M238 198H318"/>
+<path class="li w" stroke-width="13" d="M238 198H318"/>
+<path class="w" d="M314 206v-24q14-2 14 12v12z"/>
+<path class="coat" d="M122 206Q124 172 164 172L232 178Q252 184 248 206Z"/>
+<circle class="w" cx="108" cy="184" r="22"/>
+<path class="k" d="M88 192a22 22 0 1 1 42-6q-8 14-22 8q-8 8-20-2z"/>
+<path class="lo" stroke-width="15" d="M148 194Q152 226 150 258"/>
+<path class="li coat" stroke-width="9" d="M148 194Q152 226 150 258"/>
+<circle class="w" cx="150" cy="268" r="6"/>
+<path class="w" d="M196 297q-6-40 12-42h34q18 2 12 42z"/>
+<path d="M212 255q12-22 26 0M206 276h40"/>
+</svg></span>疲れている日</a></li>
+        <li><a href="#intentrip"><span class="art"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 -13 376 313">
+<path class="t" d="M150 92Q250 66 350 92L364 62Q250 48 136 62Z"/>
+<path class="w" d="M172 90h156v26H172z"/>
+<path class="t" d="M140 146Q250 116 360 146L372 116H128Z"/>
+<path d="M168 146v154M212 140v160M288 140v160M332 146v154"/>
+<path d="M250 50v-14"/>
+<path class="t" d="M134 300V228Q135 209 153 209Q171 209 172 228V300"/>
+<circle class="w" cx="153" cy="194" r="14"/>
+<path class="k" d="M139 197a14 14 0 1 1 28 0q-14 7-28 0z"/>
+<path class="w" d="M168 300V225Q169 206 187 206Q205 206 206 225V300"/>
+<circle class="w" cx="187" cy="191" r="14"/>
+<path class="k" d="M173 194a14 14 0 1 1 28 0q-14 7-28 0z"/>
+<path class="w" d="M203 300V229Q204 210 222 210Q240 210 241 229V300"/>
+<circle class="w" cx="222" cy="195" r="14"/>
+<path d="M208 194q14 6 28 0M210 188q12-12 24 0"/>
+<path class="t" d="M232 300V216Q233 197 251 197Q269 197 270 216V300"/>
+<circle class="w" cx="251" cy="182" r="14"/>
+<path class="k" d="M237 185a14 14 0 1 1 28 0q-14 7-28 0z"/>
+<path class="w" d="M271 300V226Q272 207 290 207Q308 207 309 226V300"/>
+<circle class="w" cx="290" cy="192" r="14"/>
+<path d="M276 191q14 6 28 0M278 185q12-12 24 0"/>
+<path class="w" d="M299 300V214Q300 195 318 195Q336 195 337 214V300"/>
+<circle class="w" cx="318" cy="180" r="14"/>
+<path class="k" d="M304 183a14 14 0 1 1 28 0q-14 7-28 0z"/>
+<path class="t" d="M338 300V220Q339 201 357 201Q375 201 376 220V300"/>
+<circle class="w" cx="357" cy="186" r="14"/>
+<path class="k" d="M343 189a14 14 0 1 1 28 0q-14 7-28 0z"/>
+<path class="w" d="M113 300V237Q114 218 132 218Q150 218 151 237V300"/>
+<circle class="w" cx="132" cy="203" r="14"/>
+<path class="k" d="M118 206a14 14 0 1 1 28 0q-14 7-28 0z"/>
+<path class="w" d="M153 300V236Q154 217 172 217Q190 217 191 236V300"/>
+<circle class="w" cx="172" cy="202" r="14"/>
+<path d="M158 201q14 6 28 0M160 195q12-12 24 0"/>
+<path class="t" d="M185 300V249Q186 230 204 230Q222 230 223 249V300"/>
+<circle class="w" cx="204" cy="215" r="14"/>
+<path class="k" d="M190 218a14 14 0 1 1 28 0q-14 7-28 0z"/>
+<path class="w" d="M215 300V235Q216 216 234 216Q252 216 253 235V300"/>
+<circle class="w" cx="234" cy="201" r="14"/>
+<path class="k" d="M220 204a14 14 0 1 1 28 0q-14 7-28 0z"/>
+<path class="w" d="M255 300V237Q256 218 274 218Q292 218 293 237V300"/>
+<circle class="w" cx="274" cy="203" r="14"/>
+<path d="M260 202q14 6 28 0M262 196q12-12 24 0"/>
+<path class="t" d="M281 300V236Q282 217 300 217Q318 217 319 236V300"/>
+<circle class="w" cx="300" cy="202" r="14"/>
+<path class="k" d="M286 205a14 14 0 1 1 28 0q-14 7-28 0z"/>
+<path class="w" d="M318 300V242Q319 223 337 223Q355 223 356 242V300"/>
+<circle class="w" cx="337" cy="208" r="14"/>
+<path d="M323 207q14 6 28 0M325 201q12-12 24 0"/>
+<path class="w" d="M127 300V275Q128 256 146 256Q164 256 165 275V300"/>
+<circle class="w" cx="146" cy="241" r="14"/>
+<path class="k" d="M132 244a14 14 0 1 1 28 0q-14 7-28 0z"/>
+<path class="t" d="M166 300V275Q167 256 185 256Q203 256 204 275V300"/>
+<circle class="w" cx="185" cy="241" r="14"/>
+<path d="M171 240q14 6 28 0M173 234q12-12 24 0"/>
+<path class="w" d="M198 300V277Q199 258 217 258Q235 258 236 277V300"/>
+<circle class="w" cx="217" cy="243" r="14"/>
+<path class="k" d="M203 246a14 14 0 1 1 28 0q-14 7-28 0z"/>
+<path class="w" d="M232 300V270Q233 251 251 251Q269 251 270 270V300"/>
+<circle class="w" cx="251" cy="236" r="14"/>
+<path d="M237 235q14 6 28 0M239 229q12-12 24 0"/>
+<path class="t" d="M270 300V261Q271 242 289 242Q307 242 308 261V300"/>
+<circle class="w" cx="289" cy="227" r="14"/>
+<path class="k" d="M275 230a14 14 0 1 1 28 0q-14 7-28 0z"/>
+<path class="w" d="M298 300V275Q299 256 317 256Q335 256 336 275V300"/>
+<circle class="w" cx="317" cy="241" r="14"/>
+<path class="k" d="M303 244a14 14 0 1 1 28 0q-14 7-28 0z"/>
+<path class="w" d="M335 300V274Q336 255 354 255Q372 255 373 274V300"/>
+<circle class="w" cx="354" cy="240" r="14"/>
+<path d="M340 239q14 6 28 0M342 233q12-12 24 0"/>
+<path d="M26 242v-34h16v34"/>
+<rect class="w" x="15" y="240" width="38" height="53" rx="6"/>
+<path d="M27 252v30M41 252v30"/>
+<circle class="k" cx="23" cy="296" r="3"/>
+<circle class="k" cx="45" cy="296" r="3"/>
+<path d="M71 262L71 297h13M89 262L89 297h13"/>
+<path class="coat" d="M65 182Q80 175 95 182L104 266Q80 273 56 266Z"/>
+<path class="lo" stroke-width="15" d="M74 200Q58 214 40 212"/>
+<path class="li coat" stroke-width="9" d="M74 200Q58 214 40 212"/>
+<g transform="translate(83 160) scale(1 1) rotate(-4)">
+<circle class="w" r="22"/>
+<path class="k" d="M-21 7A22 22 0 1 1 18-13Q8-5-2-7Q-3 4-8 14Q-17 16-21 7Z"/>
+<circle class="e" cx="10" cy="1" r="2.3"/>
+<path d="M9 11q4 1 6-1"/>
+</g>
+</svg></span><span class="n">旅行で混雑を</span><span class="n">避けたいとき</span></a></li>
+      </ul>
+      <p class="wrap small mark">絵は仮のものです。</p>
+
+      <section class="work" id="furima" tabindex="-1" aria-labelledby="furima-h">
+        <div class="wrap">
+          <div class="text">
+            <h3 id="furima-h"><span class="n">授業の教科書を</span><span class="n">買うとき</span> <span class="name">iTLフリマ</span></h3>
+            <p class="sum"><span class="n">教科書を授業名から探せる</span><span class="n">フリマアプリです。</span></p>
+            <dl class="facts">
+          <div><dt>担当</dt><dd>企画、仕様の決定、動作確認</dd></div>
+          <div><dt>実装</dt><dd>AIと一緒</dd></div>
+          <div><dt>技術</dt><dd><span class="n">Next.js、</span><span class="n">TypeScript、</span><span class="n">Supabase</span></dd></div>
+          <div><dt>これから</dt><dd>通報のボタンをつけ、教科書以外の物も出品できるようにします。</dd></div>
+            </dl>
+            <p class="links"><a class="link" href="https://itl-frima-demo.vercel.app/">ログインなしで試す<span class="vh">（iTLフリマ）</span></a><a class="link" href="works/furima.html">詳しく見る<span class="vh">（iTLフリマ）</span></a></p>
+            <p class="small">出品は見本です。</p>
+          </div>
+          <div class="screens"><div class="shot"><img src="images/itl-furima-home.webp" width="780" height="1688" alt="iTLフリマの画面。授業名で探せる検索欄の下に、教科書が並ぶ"></div><div class="shot"><img src="images/itl-furima-trade.webp" width="780" height="1688" alt="iTLフリマの画面。受け渡しの日時と場所をチャットで相談している"></div></div>
+        </div>
+      </section>
+
+      <section class="work night" id="todooo" tabindex="-1" aria-labelledby="todooo-h">
+        <div class="wrap">
+          <div class="text">
+            <h3 id="todooo-h">疲れている日 <span class="name">冒険日誌 Todooo</span></h3>
+            <p class="sum"><span class="n">できなかった日も責めない</span><span class="n">Todoアプリです。</span></p>
+            <dl class="facts">
+          <div><dt>担当</dt><dd>企画、仕様の決定、動作確認</dd></div>
+          <div><dt>実装</dt><dd>AIと一緒</dd></div>
+          <div><dt>技術</dt><dd><span class="n">HTML、</span><span class="n">CSS、</span><span class="n">JavaScript、</span><span class="n">Cloudflare</span></dd></div>
+          <div><dt>これから</dt><dd>相棒の会話の種類を増やし、場面に合う内容に直していきます。</dd></div>
+            </dl>
+            <p class="links"><a class="link" href="https://todooo.sakaida0226.workers.dev/">ログインなしで試す<span class="vh">（冒険日誌 Todooo）</span></a><a class="link" href="works/todooo.html">詳しく見る<span class="vh">（冒険日誌 Todooo）</span></a></p>
+            <p class="small">画面のドット絵は外部の素材（Tiny Swords）です。</p>
+          </div>
+          <div class="screens"><div class="shot"><img src="images/todooo-home.webp" width="780" height="1688" alt="冒険日誌 Todooo の画面。ドット絵の島に、家と相棒がいる"></div><div class="shot"><img src="images/todooo-board.webp" width="780" height="1688" alt="冒険日誌 Todooo の画面。「皿洗い」などのやることが、掲示板に貼られている"></div></div>
+        </div>
+      </section>
+
+      <section class="work" id="intentrip" tabindex="-1" aria-labelledby="intentrip-h">
+        <div class="wrap">
+          <div class="text">
+            <h3 id="intentrip-h"><span class="n">旅行で混雑を</span><span class="n">避けたいとき</span> <span class="name">IntenTrip</span></h3>
+            <p class="sum"><span class="n">混雑を避けた旅行プランを</span><span class="n">作るWebアプリです。</span></p>
+            <p>4人チームで作り、ハッカソンの決勝に進みました。</p>
+            <dl class="facts">
+          <div><dt>担当</dt><dd>使いやすさの検証、写真を撮るお題25個の作成、プレゼン</dd></div>
+          <div><dt>実装</dt><dd>担当していません</dd></div>
+          <div><dt>技術</dt><dd><span class="n">React、</span><span class="n">Python、</span><span class="n">Gemini、</span><span class="n">Google Cloud</span></dd></div>
+            </dl>
+            <p class="links"><a class="link" href="https://intentrip-29919508404.asia-northeast1.run.app/?example&amp;lang=ja">ログインなしで試す<span class="vh">（IntenTrip）</span></a><a class="link" href="works/intentrip.html">詳しく見る<span class="vh">（IntenTrip）</span></a></p>
+            <p class="small">混雑の表示はAIの推定です。</p>
+          </div>
+          <div class="screens"><div class="shot"><img src="images/intentrip-home.webp" width="780" height="1234" alt="IntenTripの画面。京都の地図に、回る順番が番号で示されている"></div><div class="shot"><img src="images/intentrip-schedule.webp" width="780" height="1430" alt="IntenTripの画面。場所ごとの時刻と混み具合が並ぶ"></div></div>
+        </div>
+      </section>
+    </section>
+    <script>
+    (() => {
+      const links = [...document.querySelectorAll(".pick a")];
+      const panels = links.map((a) => document.getElementById(a.hash.slice(1)));
+      const open = (n) => links.forEach((a, i) => {
+        if (i === n) { a.setAttribute("aria-current", "true"); panels[i].removeAttribute("hidden"); }
+        else { a.removeAttribute("aria-current"); panels[i].setAttribute("hidden", "until-found"); }
+      });
+      const fromHash = () => links.findIndex((a) => a.hash === location.hash);
+      links.forEach((a, i) => {
+        a.addEventListener("click", (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+          event.preventDefault();
+          open(i);
+          history.replaceState(null, "", a.hash);
+          panels[i].focus({ preventScroll: true });
+          // 開いた所が画面の下に隠れるときだけ、選ぶ所を上へ送る
+          if (panels[i].getBoundingClientRect().top > innerHeight * 0.6) document.querySelector(".pick").scrollIntoView();
+        });
+        panels[i].addEventListener("beforematch", () => open(i));
+      });
+      addEventListener("hashchange", () => { if (fromHash() >= 0) open(fromHash()); });
+      open(Math.max(0, fromHash()));
+    })();
+  </script>
+
+    <div class="wrap about">
+      <section aria-labelledby="about-h">
+        <h2 id="about-h">自分について</h2>
+        <p>プログラミングは、書いたコードが思ったとおりに動くことと、デザインも含めて自分で形にできるところが好きです。</p>
+      </section>
+      <section id="awards" aria-labelledby="awards-h">
+        <h2 id="awards-h">実績と活動</h2>
+        <dl>
+          <div><dt>最優秀賞</dt><dd>リクナビのインターンシップ、2025年<span class="n">（約12チーム中）</span><br><span class="n">チームで参加し、</span><span class="n">企画と発表を担当</span></dd></div>
+          <div><dt>決勝進出</dt><dd><span class="n">DevFest GDGoC Japan</span> <span class="n">Hackathon 2026、</span><span class="n">2026年11月</span><span class="n">（決勝は9チーム）</span><br><span class="n">4人チームで、</span><span class="n">使いやすさの検証と</span><span class="n">プレゼンを担当</span><br><a class="link" href="works/intentrip.html">IntenTrip の詳細を見る</a></dd></div>
+          <div><dt>留学2回</dt><dd>フィリピン、韓国</dd></div>
+          <div><dt>TOEIC</dt><dd>835点</dd></div>
+          <div><dt>個別指導</dt><dd>講師</dd></div>
+        </dl>
+      </section>
+      <section id="skills" aria-labelledby="skills-h">
+        <h2 id="skills-h">技術</h2>
+        <div>
+          <dl>
+          <div><dt>自分で書ける</dt><dd><span class="n">HTML、</span><span class="n">CSS、</span><span class="n">Python</span></dd></div>
+          <div><dt>授業で学んだ</dt><dd><span class="n">Ruby、</span><span class="n">C</span></dd></div>
+          <div><dt>画面</dt><dd><span class="n">JavaScript、</span><span class="n">TypeScript、</span><span class="n">React、</span><span class="n">Next.js、</span><span class="n">Tailwind CSS</span></dd></div>
+          <div><dt>データと処理</dt><dd><span class="n">Supabase、</span><span class="n">Cloudflare Workers</span></dd></div>
+          <div><dt>公開と管理</dt><dd><span class="n">Vercel、</span><span class="n">Git、</span><span class="n">GitHub</span></dd></div>
+          <div><dt>AIツール</dt><dd>Claude Code</dd></div>
+          </dl>
+          <p class="small"><span class="n">「画面」から「公開と管理」までは、</span><span class="n">iTLフリマと冒険日誌 Todooo で、</span><span class="n">Claude Code（AI）と一緒に</span><span class="n">使った技術です。</span></p>
+        </div>
+      </section>
+      <section id="contact" aria-labelledby="contact-h">
+        <h2 id="contact-h">連絡先</h2>
+        <p class="links"><span>【メールアドレス】</span><a class="link" href="https://github.com/karinkamonohashi">GitHub</a></p>
+      </section>
+    </div>
+  </main>
 </body>
 </html>

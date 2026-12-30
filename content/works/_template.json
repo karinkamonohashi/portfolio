@@ -1,0 +1,52 @@
+{
+  "order": 4,
+  "draft": true,
+  "name": "作品の名前",
+  "scene": { "title": "使う場面|（〜のとき）", "art": "" },
+  "summary": "〜できる|Webアプリです。",
+  "topText": "",
+  "role": "自分が担当したこと",
+  "build": "実装をどう進めたか",
+  "tech": "使った技術",
+  "future": "これからすること",
+  "topNote": "",
+  "screens": [
+    { "src": "images/ファイル名.webp", "width": 780, "height": 1688, "alt": "画面に何が写っているかの説明" }
+  ],
+  "links": [
+    { "label": "ログインなしで試す", "url": "https://example.com/" }
+  ],
+  "note": "",
+  "detailScreens": [
+    { "src": "images/ファイル名.webp", "width": 780, "height": 1688, "alt": "画面に何が写っているかの説明", "caption": "画面の短い説明" }
+  ],
+  "period": "2027年1月",
+  "repo": "",
+  "origin": "",
+  "sections": [
+    {
+      "title": "作った理由",
+      "items": [
+        { "text": "どんな問題があり、なぜ作ったかを2〜3文で。" }
+      ]
+    },
+    {
+      "title": "工夫した点",
+      "items": [
+        { "heading": "何をしたかを短く", "text": "したことを2〜3文で。" }
+      ]
+    },
+    {
+      "title": "苦労した点",
+      "items": [
+        { "heading": "何の問題かを短く", "text": "どう解決したかを2〜3文で。" }
+      ]
+    },
+    {
+      "title": "現在の状態",
+      "items": [
+        { "text": "いまどうなっているか。" }
+      ]
+    }
+  ]
+}

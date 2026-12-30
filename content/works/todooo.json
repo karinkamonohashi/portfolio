@@ -1,0 +1,59 @@
+{
+  "order": 2,
+  "draft": false,
+  "name": "冒険日誌 Todooo",
+  "scene": { "title": "疲れている日", "art": "images/art/todooo.svg", "provisional": true, "night": true },
+  "summary": "できなかった日も責めない|Todoアプリです。",
+  "role": "企画、仕様の決定、動作確認",
+  "build": "AIと一緒",
+  "tech": "HTML、|CSS、|JavaScript、|Cloudflare",
+  "future": "相棒の会話の種類を増やし、場面に合う内容に直していきます。",
+  "topNote": "画面のドット絵は外部の素材（Tiny Swords）です。",
+  "screens": [
+    { "src": "images/todooo-home.webp", "width": 780, "height": 1688, "alt": "冒険日誌 Todooo の画面。ドット絵の島に、家と相棒がいる" },
+    { "src": "images/todooo-board.webp", "width": 780, "height": 1688, "alt": "冒険日誌 Todooo の画面。「皿洗い」などのやることが、掲示板に貼られている" }
+  ],
+  "links": [
+    { "label": "ログインなしで試す", "url": "https://todooo.sakaida0226.workers.dev/" }
+  ],
+  "note": "コードは公開していません。画面の絵には外部の素材（Tiny Swords）を使っています。",
+  "detailScreens": [
+    { "src": "images/todooo-home-pc.webp", "width": 1440, "height": 900, "alt": "パソコンの画面。左に「皿洗い」などの今日やること、右に相棒が暮らすドット絵の島", "caption": "相棒が暮らす島" },
+    { "src": "images/todooo-board.webp", "width": 780, "height": 1688, "alt": "掲示板の画面。「皿洗い」と「今日の授業のレポートを終わらせる」の2枚が貼られている", "caption": "やることを貼る掲示板" }
+  ],
+  "period": "2026年11〜12月",
+  "repo": "karinkamonohashi/todooooooo",
+  "origin": "",
+  "sections": [
+    {
+      "title": "作った理由",
+      "items": [
+        { "text": "Todoアプリを開くと、できなかったことが先に目に入り、追われる気持ちになりがちです。疲れている日にも開けるTodoアプリを目指して作りました。" }
+      ]
+    },
+    {
+      "title": "工夫した点",
+      "items": [
+        { "heading": "使う人を追い立てないルールを決めた", "text": "「数字は減らない」「連続記録は作らない」など、8つのルールを設計書にまとめました。機能を追加するときは、このルールに合うかを確認しています。" },
+        {
+          "heading": "AIが書いた文章を検査する",
+          "text": "週と月のふりかえりとして、AIが書いた手紙が届きます。表示する前に禁止語が含まれていないかを検査し、通らなければ別のAIに切り替えます。どちらも使えない場合は、用意した文章を表示します。",
+          "image": { "src": "images/todooo-letters.webp", "width": 564, "height": 684, "alt": "12月のカレンダーの画面。週ごとに封筒が並び、下に「11月のふりかえりが届いた」と出ている", "caption": "週と月の手紙が届く日誌|（記録は見本）" }
+        }
+      ]
+    },
+    {
+      "title": "苦労した点",
+      "items": [
+        { "heading": "複数の端末で使うときの記録の保存", "text": "複数の端末で使うと、古い記録が新しい記録を上書きするおそれがありました。食い違いがある場合は保存を止め、どちらを残すかを使う人が選べるようにしました。" }
+      ]
+    },
+    {
+      "title": "現在の状態",
+      "items": [
+        { "text": "Webアプリとして公開しています。スマホのホーム画面に追加すると、アプリのように使えます。" }
+      ]
+    }
+  ],
+  "more": { "title": "実際に使って直したこと", "text": "iPhoneのホーム画面から開くと、黒い帯が出たり、画面がちらついたりする問題があり、修正しました。やることを終えたあとの相棒のセリフも冷たく感じたため、書き直しました。" }
+}

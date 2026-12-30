@@ -1,0 +1,99 @@
+<!doctype html>
+<!-- 自動生成: scripts/build.mjs が content/ から作りました。直すときは content/ のほうを直してください。 -->
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IntenTrip｜【名前】</title>
+  <meta name="description" content="IntenTrip。混雑を避けた旅行プランを作るWebアプリです。">
+  <meta property="og:title" content="IntenTrip｜【名前】">
+  <meta property="og:description" content="IntenTrip。混雑を避けた旅行プランを作るWebアプリです。">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="wrap head">
+    <a href="../index.html">【名前】</a>
+    <nav aria-label="メニュー">
+      <ul>
+        <li><a href="../index.html#works">作品</a></li>
+        <li><a href="../index.html#awards">実績</a></li>
+        <li><a href="../index.html#skills">技術</a></li>
+        <li><a href="../index.html#contact">連絡先</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="top">
+      <div class="wrap">
+        <a class="link small" href="../index.html#intentrip">作品一覧へ戻る</a>
+        <h1>IntenTrip</h1>
+        <p class="sum"><span class="n">混雑を避けた旅行プランを</span><span class="n">作るWebアプリです。</span></p>
+        <div class="strip">
+          <figure class="shot wide"><img src="../images/intentrip-home-pc.webp" width="1440" height="900" alt="パソコンの画面。左に京都の1日の予定、右に回る順番を示した地図がある"><figcaption>回る順番と混雑の推定</figcaption></figure>
+          <figure class="shot"><img src="../images/intentrip-schedule.webp" width="780" height="1430" alt="スマホの予定の画面。8時1分に清水寺、9時35分に白川一本橋など、場所ごとに混み具合が出ている"><figcaption>場所ごとの混み具合</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap about">
+      <section>
+        <h2>概要</h2>
+        <div>
+          <dl class="facts">
+          <div><dt>担当</dt><dd>使いやすさの検証、写真を撮るお題25個の作成、プレゼン</dd></div>
+          <div><dt>実装</dt><dd>担当していません</dd></div>
+          <div><dt>チーム</dt><dd>4人</dd></div>
+          <div><dt>技術</dt><dd><span class="n">React、</span><span class="n">Python、</span><span class="n">Gemini、</span><span class="n">Google Cloud</span></dd></div>
+          <div><dt>時期</dt><dd>2026年11月</dd></div>
+          </dl>
+          <p class="links"><a class="link" href="https://intentrip-29919508404.asia-northeast1.run.app/?example&amp;lang=ja">ログインなしで試す</a><a class="link" href="https://github.com/Devfest-Hackathon-2026/df-2026-t080">コードを見る</a></p>
+          <p class="small">混雑の表示はAIの推定で、実測ではありません。</p>
+        </div>
+      </section>
+      <!-- 記入欄【きっかけ】: 作ろうと思った自分の体験を、content/works/intentrip.json の "origin" に1〜2文で書くと、最初の文のあとに出ます -->
+      <section>
+        <h2>作った理由</h2>
+        <div>
+          <p>旅行先では有名な場所に人が集中し、混雑で疲れてしまうことがあります。一方で、穴場を探すには時間がかかります。日帰りから1泊の旅行をする人に向けて、この問題を減らすアプリを作りました。</p>
+        </div>
+      </section>
+      <section>
+        <h2>チームで作ったもの</h2>
+        <div>
+          <h3>AIが候補を出し、使う人が選ぶ</h3>
+          <p>AIが行き先の候補を注意点つきで提案し、使う人が欠点も見たうえで選びます。時刻の計算はAIに任せず、あらかじめ決めた規則で混雑を避けた予定を組みます。</p>
+          <figure class="cutout"><img src="../images/intentrip-tips.webp" width="748" height="512" loading="lazy" alt="「ペンギンの一言」の画面。清水寺は坂道や石段があるので歩きやすい靴がおすすめ、などと書かれ、「Gemini が作成」とある"><figcaption>AIが書いた旅先の注意点</figcaption></figure>
+        </div>
+      </section>
+      <section>
+        <h2>私が担当したこと</h2>
+        <div>
+          <h3>スマホの実機での検証</h3>
+          <p>利用者の視点で操作し、使いにくい所を洗い出しました。地図のリンクがうまく開かない問題と、写真を選ぶと画面の位置がずれる問題を見つけ、チームで修正しました。</p>
+          <h3>ミッション25個の作成</h3>
+          <p>ミッションは、旅先で写真を撮るためのお題です。寺社や商店街、カフェなど、場所の種類ごとに5つずつ考えました。AIがその場所に合うミッションを作るときの例として使われています。</p>
+          <h3>プレゼン</h3>
+          <p>チームで作ったアプリを、発表で紹介しました。</p>
+        </div>
+      </section>
+      <section>
+        <h2>結果</h2>
+        <div>
+          <p>DevFest GDGoC Japan Hackathon 2026 で、決勝の9チームに進みました。</p>
+        </div>
+      </section>
+    </div>
+
+    <nav class="wrap links end" aria-label="ほかの作品">
+      <a class="link" href="furima.html">次の作品：iTLフリマ</a>
+      <a class="link" href="../index.html#intentrip">作品一覧へ戻る</a>
+    </nav>
+  </main>
+</body>
+</html>

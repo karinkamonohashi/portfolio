@@ -1,0 +1,17 @@
+{
+  "updatedAt": "2026-12-29",
+  "projects": {
+    "furima": {
+      "commitsTotal": 98,
+      "commits": 97,
+      "firstCommit": "2026-11-28",
+      "lastCommit": "2026-12-28"
+    },
+    "todooo": {
+      "commitsTotal": 391,
+      "commits": 306,
+      "firstCommit": "2026-11-06",
+      "lastCommit": "2026-12-29"
+    }
+  }
+}

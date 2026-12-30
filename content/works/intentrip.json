@@ -1,0 +1,60 @@
+{
+  "order": 3,
+  "draft": false,
+  "name": "IntenTrip",
+  "scene": { "title": "旅行で混雑を|避けたいとき", "art": "images/art/intentrip.svg", "provisional": true },
+  "summary": "混雑を避けた旅行プランを|作るWebアプリです。",
+  "topText": "4人チームで作り、ハッカソンの決勝に進みました。",
+  "role": "使いやすさの検証、写真を撮るお題25個の作成、プレゼン",
+  "build": "担当していません",
+  "tech": "React、|Python、|Gemini、|Google Cloud",
+  "topNote": "混雑の表示はAIの推定です。",
+  "screens": [
+    { "src": "images/intentrip-home.webp", "width": 780, "height": 1234, "alt": "IntenTripの画面。京都の地図に、回る順番が番号で示されている" },
+    { "src": "images/intentrip-schedule.webp", "width": 780, "height": 1430, "alt": "IntenTripの画面。場所ごとの時刻と混み具合が並ぶ" }
+  ],
+  "links": [
+    { "label": "ログインなしで試す", "url": "https://intentrip-29919508404.asia-northeast1.run.app/?example&lang=ja" },
+    { "label": "コードを見る", "url": "https://github.com/Devfest-Hackathon-2026/df-2026-t080" }
+  ],
+  "note": "混雑の表示はAIの推定で、実測ではありません。",
+  "detailScreens": [
+    { "src": "images/intentrip-home-pc.webp", "width": 1440, "height": 900, "alt": "パソコンの画面。左に京都の1日の予定、右に回る順番を示した地図がある", "caption": "回る順番と混雑の推定" },
+    { "src": "images/intentrip-schedule.webp", "width": 780, "height": 1430, "alt": "スマホの予定の画面。8時1分に清水寺、9時35分に白川一本橋など、場所ごとに混み具合が出ている", "caption": "場所ごとの混み具合" }
+  ],
+  "team": "4人",
+  "period": "2026年11月",
+  "origin": "",
+  "sections": [
+    {
+      "title": "作った理由",
+      "items": [
+        { "text": "旅行先では有名な場所に人が集中し、混雑で疲れてしまうことがあります。一方で、穴場を探すには時間がかかります。日帰りから1泊の旅行をする人に向けて、この問題を減らすアプリを作りました。" }
+      ]
+    },
+    {
+      "title": "チームで作ったもの",
+      "items": [
+        {
+          "heading": "AIが候補を出し、使う人が選ぶ",
+          "text": "AIが行き先の候補を注意点つきで提案し、使う人が欠点も見たうえで選びます。時刻の計算はAIに任せず、あらかじめ決めた規則で混雑を避けた予定を組みます。",
+          "image": { "src": "images/intentrip-tips.webp", "width": 748, "height": 512, "alt": "「ペンギンの一言」の画面。清水寺は坂道や石段があるので歩きやすい靴がおすすめ、などと書かれ、「Gemini が作成」とある", "caption": "AIが書いた旅先の注意点" }
+        }
+      ]
+    },
+    {
+      "title": "私が担当したこと",
+      "items": [
+        { "heading": "スマホの実機での検証", "text": "利用者の視点で操作し、使いにくい所を洗い出しました。地図のリンクがうまく開かない問題と、写真を選ぶと画面の位置がずれる問題を見つけ、チームで修正しました。" },
+        { "heading": "ミッション25個の作成", "text": "ミッションは、旅先で写真を撮るためのお題です。寺社や商店街、カフェなど、場所の種類ごとに5つずつ考えました。AIがその場所に合うミッションを作るときの例として使われています。" },
+        { "heading": "プレゼン", "text": "チームで作ったアプリを、発表で紹介しました。" }
+      ]
+    },
+    {
+      "title": "結果",
+      "items": [
+        { "text": "DevFest GDGoC Japan Hackathon 2026 で、決勝の9チームに進みました。" }
+      ]
+    }
+  ]
+}

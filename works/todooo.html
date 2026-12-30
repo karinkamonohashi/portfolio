@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- 自動生成: scripts/build.mjs が content/ から作りました。直すときは content/ のほうを直してください。 -->
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>冒険日誌 Todooo｜【名前】</title>
+  <meta name="description" content="冒険日誌 Todooo。できなかった日も責めないTodoアプリです。">
+  <meta property="og:title" content="冒険日誌 Todooo｜【名前】">
+  <meta property="og:description" content="冒険日誌 Todooo。できなかった日も責めないTodoアプリです。">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="wrap head">
+    <a href="../index.html">【名前】</a>
+    <nav aria-label="メニュー">
+      <ul>
+        <li><a href="../index.html#works">作品</a></li>
+        <li><a href="../index.html#awards">実績</a></li>
+        <li><a href="../index.html#skills">技術</a></li>
+        <li><a href="../index.html#contact">連絡先</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="top night">
+      <div class="wrap">
+        <a class="link small" href="../index.html#todooo">作品一覧へ戻る</a>
+        <h1>冒険日誌 Todooo</h1>
+        <p class="sum"><span class="n">できなかった日も責めない</span><span class="n">Todoアプリです。</span></p>
+        <div class="strip">
+          <figure class="shot wide"><img src="../images/todooo-home-pc.webp" width="1440" height="900" alt="パソコンの画面。左に「皿洗い」などの今日やること、右に相棒が暮らすドット絵の島"><figcaption>相棒が暮らす島</figcaption></figure>
+          <figure class="shot"><img src="../images/todooo-board.webp" width="780" height="1688" alt="掲示板の画面。「皿洗い」と「今日の授業のレポートを終わらせる」の2枚が貼られている"><figcaption>やることを貼る掲示板</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap about">
+      <section>
+        <h2>概要</h2>
+        <div>
+          <dl class="facts">
+          <div><dt>担当</dt><dd>企画、仕様の決定、動作確認</dd></div>
+          <div><dt>実装</dt><dd>AIと一緒</dd></div>
+          <div><dt>技術</dt><dd><span class="n">HTML、</span><span class="n">CSS、</span><span class="n">JavaScript、</span><span class="n">Cloudflare</span></dd></div>
+          <div><dt>時期</dt><dd>2026年11月6日〜12月29日</dd></div>
+          <div><dt>記録</dt><dd><span class="n">306回</span><span class="n">（変更を記録したコミットの数）</span></dd></div>
+          <div><dt>これから</dt><dd>相棒の会話の種類を増やし、場面に合う内容に直していきます。</dd></div>
+          </dl>
+          <p class="links"><a class="link" href="https://todooo.sakaida0226.workers.dev/">ログインなしで試す</a></p>
+          <p class="small">コードは公開していません。画面の絵には外部の素材（Tiny Swords）を使っています。</p>
+        </div>
+      </section>
+      <!-- 記入欄【きっかけ】: 作ろうと思った自分の体験を、content/works/todooo.json の "origin" に1〜2文で書くと、最初の文のあとに出ます -->
+      <section>
+        <h2>作った理由</h2>
+        <div>
+          <p>Todoアプリを開くと、できなかったことが先に目に入り、追われる気持ちになりがちです。疲れている日にも開けるTodoアプリを目指して作りました。</p>
+        </div>
+      </section>
+      <section>
+        <h2>工夫した点</h2>
+        <div>
+          <h3>使う人を追い立てないルールを決めた</h3>
+          <p>「数字は減らない」「連続記録は作らない」など、8つのルールを設計書にまとめました。機能を追加するときは、このルールに合うかを確認しています。</p>
+          <h3>AIが書いた文章を検査する</h3>
+          <p>週と月のふりかえりとして、AIが書いた手紙が届きます。表示する前に禁止語が含まれていないかを検査し、通らなければ別のAIに切り替えます。どちらも使えない場合は、用意した文章を表示します。</p>
+          <figure class="cutout"><img src="../images/todooo-letters.webp" width="564" height="684" loading="lazy" alt="12月のカレンダーの画面。週ごとに封筒が並び、下に「11月のふりかえりが届いた」と出ている"><figcaption><span class="n">週と月の手紙が届く日誌</span><span class="n">（記録は見本）</span></figcaption></figure>
+        </div>
+      </section>
+      <section>
+        <h2>苦労した点</h2>
+        <div>
+          <h3>複数の端末で使うときの記録の保存</h3>
+          <p>複数の端末で使うと、古い記録が新しい記録を上書きするおそれがありました。食い違いがある場合は保存を止め、どちらを残すかを使う人が選べるようにしました。</p>
+        </div>
+      </section>
+      <section>
+        <h2>現在の状態</h2>
+        <div>
+          <p>Webアプリとして公開しています。スマホのホーム画面に追加すると、アプリのように使えます。</p>
+        </div>
+      </section>
+      <details>
+        <summary>もっと詳しく：実際に使って直したこと</summary>
+        <p>iPhoneのホーム画面から開くと、黒い帯が出たり、画面がちらついたりする問題があり、修正しました。やることを終えたあとの相棒のセリフも冷たく感じたため、書き直しました。</p>
+      </details>
+    </div>
+
+    <nav class="wrap links end" aria-label="ほかの作品">
+      <a class="link" href="intentrip.html">次の作品：IntenTrip</a>
+      <a class="link" href="../index.html#todooo">作品一覧へ戻る</a>
+    </nav>
+  </main>
+</body>
+</html>
